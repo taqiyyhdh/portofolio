@@ -20,28 +20,39 @@ export default function Navbar() {
   const [hoveredPath, setHoveredPath] = useState<string | null>(null);
   const [activeSection, setActiveSection] = useState<string>("#home");
 
-  // Deteksi section aktif saat scroll
+  // Deteksi section aktif: section yang paling banyak terlihat di layar menjadi aktif.
+  // IntersectionObserver hanya memanggil callback saat visibilitas section berubah,
+  // dan langsung memanggilnya sekali saat mulai mengamati (posisi setelah reload ikut terdeteksi).
   useEffect(() => {
-    const handleScroll = () => {
-      const sections = NAV_LINKS.map((link) => link.href.substring(1));
-      const scrollPosition = window.scrollY + 200;
+    const visibleHeights = new Map<string, number>();
 
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const top = element.offsetTop;
-          const height = element.offsetHeight;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          visibleHeights.set(entry.target.id, entry.intersectionRect.height);
+        }
 
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(`#${section}`);
-            break;
+        let activeId = "";
+        let maxHeight = 0;
+        for (const [id, height] of visibleHeights) {
+          if (height > maxHeight) {
+            activeId = id;
+            maxHeight = height;
           }
         }
-      }
-    };
 
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+        if (activeId) setActiveSection(`#${activeId}`);
+      },
+      // Callback dipanggil setiap kali visibilitas section berubah 5%
+      { threshold: Array.from({ length: 21 }, (_, i) => i / 20) }
+    );
+
+    for (const link of NAV_LINKS) {
+      const section = document.getElementById(link.href.substring(1));
+      if (section) observer.observe(section);
+    }
+
+    return () => observer.disconnect();
   }, []);
 
   return (
