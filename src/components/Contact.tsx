@@ -79,7 +79,7 @@ export default function Contact() {
           </h2>
         </div>
 
-        <p className="color-light-text dark:text-accent-muted text-sm sm:text-base max-w-2xl mx-auto mb-8">
+        <p className="text-light-text dark:text-accent-muted text-sm sm:text-base max-w-2xl mx-auto mb-8">
           Saya selalu terbuka untuk diskusi proyek baru, ide kreatif, atau peluang kolaborasi.
         </p>
       </motion.div>
@@ -113,7 +113,7 @@ export default function Contact() {
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg/60 color-light-text dark:text-accent-muted hover:text-accent-amber hover:border-accent-amber/50 transition-colors duration-200"
+                className="p-2.5 rounded-xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg/60 text-light-text dark:text-accent-muted hover:text-accent-amber hover:border-accent-amber/50 transition-colors duration-200"
                 aria-label={social.name}
               >
                 <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
@@ -139,7 +139,7 @@ export default function Contact() {
               placeholder="Masukkan nama kamu"
               value={formData.name}
               onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg/60 text-light-text dark:text-accent-cream placeholder:color-light-text focus:outline-none focus:border-accent-amber transition-colors text-sm"
+              className="w-full px-4 py-3 rounded-xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg/60 text-light-text dark:text-accent-cream focus:outline-none focus:border-accent-amber transition-colors text-sm"
             />
           </div>
 
@@ -153,7 +153,7 @@ export default function Contact() {
               placeholder="Tuliskan pesan kamu di sini..."
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg/60 text-light-text focus:outline-none focus:border-accent-amber transition-colors text-sm resize-none"
+              className="w-full px-4 py-3 rounded-xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg/60 text-light-text dark:text-accent-cream focus:outline-none focus:border-accent-amber transition-colors text-sm resize-none"
             />
           </div>
 

@@ -79,7 +79,7 @@ export default function About() {
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.5 }}
+        viewport={{ once: true, amount: 0.2 }}
         className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
       >
         
@@ -93,7 +93,7 @@ export default function About() {
               <h3 className="text-xl font-bold">Getting to know me</h3>
             </div>
             
-            <p className="color-light-text dark:text-accent-muted text-base leading-relaxed">
+            <p className="text-light-text dark:text-accent-muted text-base leading-relaxed">
               {personalInfo.aboutBio || personalInfo.bio}
             </p>
 

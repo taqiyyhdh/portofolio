@@ -75,7 +75,7 @@ export default function Hero() {
           {/* Bio / Deskripsi */}
           <motion.p 
             variants={itemVariants}
-            className="max-w-xl text-base sm:text-lg color-light-text dark:text-accent-muted leading-relaxed text-left"
+            className="max-w-xl text-base sm:text-lg text-light-text dark:text-accent-muted leading-relaxed text-left"
           >
             {personalInfo.bio}
           </motion.p>

@@ -21,7 +21,9 @@
   --color-light-text: #14110F;     /* Teks utama untuk mode terang */
 }
 
-/* 2. Styling dasar body */
-body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+/* 2. Font Geist dari next/font (variabel dipasang di <html> pada layout.tsx).
+      `inline` diperlukan agar nilai var() dibaca di elemen tempat variabel itu dipasang. */
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 }
