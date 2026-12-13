@@ -79,7 +79,7 @@ export default function About() {
         variants={containerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.5 }}
+        viewport={{ once: true, amount: 0.2 }}
         className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
       >
         
