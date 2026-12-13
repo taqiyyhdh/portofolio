@@ -4,10 +4,8 @@ import { User, Terminal, Code2, Boxes } from "lucide-react";
 import Image from "next/image";
 import { personalInfo, techStack } from "@/data/portofolioData";
 import { motion } from "framer-motion";
+import SectionHeading from "@/components/SectionHeading";
 import { fadeUp, popIn, staggerContainer } from "@/lib/animations";
-
-// Section Header (Judul "Bridging Design and Code")
-const headerVariants = fadeUp();
 
 // Container Utama (Grid Kiri & Kanan), jeda 0.2 detik antar kolom
 const containerVariants = staggerContainer(0.2);
@@ -23,18 +21,7 @@ export default function About() {
   return (
     <section id="about" className="py-20 px-6 max-w-6xl mx-auto">
 
-      {/* Header Section */}
-      <motion.div 
-        variants={headerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.5 }}
-        className="flex items-center gap-2 mb-12"
-      >
-        <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-light-text dark:text-accent-cream uppercase">
-          Bridging Design and Code
-        </h2>
-      </motion.div>
+      <SectionHeading title="Bridging Design and Code" />
 
       {/* Grid Container */}
       <motion.div 

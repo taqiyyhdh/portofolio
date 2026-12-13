@@ -4,10 +4,8 @@ import { useState, FormEvent } from "react";
 import { MessageSquare, ArrowUpRight } from "lucide-react";
 import { contactInfo } from "@/data/portofolioData";
 import { motion } from "framer-motion";
+import SectionHeading from "@/components/SectionHeading";
 import { fadeUp, popIn, staggerContainer } from "@/lib/animations";
-
-// Header & Subtitle
-const headerVariants = fadeUp({ duration: 0.6 });
 
 // Card Utama (sedikit membesar sambil naik)
 const cardVariants = fadeUp({ scale: 0.95, delay: 0.1 });
@@ -37,23 +35,11 @@ export default function Contact() {
   return (
     <section id="contact" className="py-20 px-6 max-w-4xl mx-auto text-center">
       
-      {/* Section Header */}
-      <motion.div
-        variants={headerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.5 }}
-      >
-        <div className="flex items-center justify-center gap-2 mb-4">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-wide text-light-text dark:text-accent-cream uppercase">
-            GET IN TOUCH!
-          </h2>
-        </div>
-
-        <p className="text-light-text dark:text-accent-muted text-sm sm:text-base max-w-2xl mx-auto mb-8">
-          Saya selalu terbuka untuk diskusi proyek baru, ide kreatif, atau peluang kolaborasi.
-        </p>
-      </motion.div>
+      <SectionHeading
+        title="Get in Touch!"
+        subtitle="Saya selalu terbuka untuk diskusi proyek baru, ide kreatif, atau peluang kolaborasi."
+        align="center"
+      />
 
       {/* Main CTA Card */}
       <motion.div
