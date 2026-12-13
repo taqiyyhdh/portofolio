@@ -153,7 +153,7 @@ export default function Contact() {
               placeholder="Tuliskan pesan kamu di sini..."
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg/60 text-light-text focus:outline-none focus:border-accent-amber transition-colors text-sm resize-none"
+              className="w-full px-4 py-3 rounded-xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg/60 text-light-text dark:text-accent-cream focus:outline-none focus:border-accent-amber transition-colors text-sm resize-none"
             />
           </div>
 
