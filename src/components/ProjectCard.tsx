@@ -26,7 +26,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       variants={cardItemVariants}
       whileHover={{ scale: 1.025 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
-      className="group rounded-2xl border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card/40 backdrop-blur-sm overflow-hidden flex flex-col transition-colors duration-300 hover:border-accent-amber/50 hover:shadow-[0_0_25px_rgba(217,119,6,0.15)]"
+      className="group rounded-2xl border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card/40 backdrop-blur-sm overflow-hidden flex flex-col transition-colors duration-300 hover:border-accent-amber/50 hover:shadow-glow hover:shadow-accent-amber/15"
     >
       {/* Thumbnail Container */}
       <div className="relative w-full h-52 sm:h-60 overflow-hidden bg-light-bg dark:bg-dark-bg/80 border-b border-light-border dark:border-dark-border/40 p-2">
@@ -96,7 +96,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05, x: 2 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-light-text dark:text-accent-muted hover:text-light-text dark:hover:text-accent-cream transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-light-text/70 dark:text-accent-muted hover:text-light-text dark:hover:text-accent-cream transition-colors"
             >
               <Code2 className="w-4 h-4" />
               <span>Source Code</span>

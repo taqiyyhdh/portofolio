@@ -121,7 +121,7 @@ export default function Contact() {
             whileTap={{ scale: 0.98 }}
             initial="rest"
             animate="rest"
-            className="group w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-accent-amber text-dark-bg font-semibold text-sm hover:bg-accent-cream transition-colors duration-300 shadow-lg hover:shadow-[0_0_25px_rgba(217,119,6,0.3)] mt-2 cursor-pointer"
+            className="group w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-accent-amber text-dark-bg font-semibold text-sm hover:bg-accent-cream transition-colors duration-300 shadow-lg hover:shadow-glow hover:shadow-accent-amber/30 mt-2 cursor-pointer"
           >
             <MessageSquare className="w-4 h-4 fill-current" />
             <span>Kirim via WhatsApp</span>

@@ -19,6 +19,10 @@
   --color-accent-cream: #FAEDCD;   /* Teks/tombol aksen */
   --color-accent-muted: #A39385;   /* Teks deskripsi/abu-cokelat */
   --color-light-text: #14110F;     /* Teks utama untuk mode terang */
+
+  /* Bayangan "glow" di sekeliling elemen saat hover.
+     Warnanya diatur terpisah, contoh: shadow-glow shadow-accent-amber/30 */
+  --shadow-glow: 0 0 25px 0 rgb(0 0 0 / 0.15);
 }
 
 /* 2. Font Geist dari next/font (variabel dipasang di <html> pada layout.tsx).

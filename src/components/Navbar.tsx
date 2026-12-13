@@ -90,7 +90,7 @@ export default function Navbar() {
                   />
                 )}
                 
-                <span className={isHighlighted ? "text-light-text dark:text-accent-cream font-semibold" : "text-slate-600 dark:text-accent-muted"}>
+                <span className={isHighlighted ? "text-light-text dark:text-accent-cream font-semibold" : "text-light-text/70 dark:text-accent-muted"}>
                   {link.name}
                 </span>
               </Link>
@@ -148,7 +148,7 @@ export default function Navbar() {
                 className={`py-1 transition-colors ${
                   activeSection === link.href 
                     ? "text-light-text dark:text-accent-cream font-bold" 
-                    : "text-slate-600 dark:text-accent-muted hover:text-light-text dark:hover:text-accent-cream"
+                    : "text-light-text/70 dark:text-accent-muted hover:text-light-text dark:hover:text-accent-cream"
                 }`}
               >
                 {link.name}
