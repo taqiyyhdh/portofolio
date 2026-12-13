@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { personalInfo } from "@/data/portofolioData";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,8 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Taqiyyah Adha | Frontend Developer",
-  description: "Portofolio profesional Taqiyyah Adha — Frontend Developer.",
+  title: `${personalInfo.name} | ${personalInfo.role}`,
+  description: `Portofolio profesional ${personalInfo.name} — ${personalInfo.role}.`,
   icons: {
     icon: [
       {
