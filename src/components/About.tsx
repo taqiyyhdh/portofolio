@@ -3,59 +3,21 @@
 import { User, Terminal, Code2, Boxes } from "lucide-react";
 import Image from "next/image";
 import { personalInfo, techStack } from "@/data/portofolioData";
-import { motion, Variants } from "framer-motion";
+import { motion } from "framer-motion";
+import { fadeUp, popIn, staggerContainer } from "@/lib/animations";
 
-// Variant untuk Section Header (Judul "Bridging Design and Code")
-const headerVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] },
-  },
-};
+// Section Header (Judul "Bridging Design and Code")
+const headerVariants = fadeUp();
 
-// Variant untuk Container Utama (Grid Kiri & Kanan)
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2, // Jeda antar kolom kiri dan kanan
-    },
-  },
-};
+// Container Utama (Grid Kiri & Kanan), jeda 0.2 detik antar kolom
+const containerVariants = staggerContainer(0.2);
 
-// Variant untuk Kartu Utama (Fade In Slide Up)
-const cardVariants: Variants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] },
-  },
-};
+// Kartu Utama (Fade In Slide Up)
+const cardVariants = fadeUp({ y: 40, duration: 0.8 });
 
-// Variant khusus untuk Tech Stack Badges (Stagger Children)
-const badgeContainerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.2, // Jeda munculnya tiap badge skill
-    },
-  },
-};
-
-const badgeItemVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.8, y: 15 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: { duration: 0.4, ease: "easeOut" },
-  },
-};
+// Tech Stack Badges, jeda 0.2 detik antar badge
+const badgeContainerVariants = staggerContainer(0.2);
+const badgeItemVariants = popIn({ y: 15, duration: 0.4, ease: "easeOut" });
 
 export default function About() {
   return (

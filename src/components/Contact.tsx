@@ -3,47 +3,18 @@
 import { useState, FormEvent } from "react";
 import { MessageSquare, ArrowUpRight } from "lucide-react";
 import { contactInfo } from "@/data/portofolioData";
-import { motion, Variants } from "framer-motion";
+import { motion } from "framer-motion";
+import { fadeUp, popIn, staggerContainer } from "@/lib/animations";
 
-// Variant untuk Header & Subtitle
-const headerVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-  },
-};
+// Header & Subtitle
+const headerVariants = fadeUp({ duration: 0.6 });
 
-// Variant untuk Card Utamanya
-const cardVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.95, y: 30 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.1 },
-  },
-};
+// Card Utama (sedikit membesar sambil naik)
+const cardVariants = fadeUp({ scale: 0.95, delay: 0.1 });
 
-// Variant untuk Staggered Social Icons
-const socialContainerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.2 },
-  },
-};
-
-const socialItemVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.8, y: 10 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: { duration: 0.3 },
-  },
-};
+// Social Icons: jeda 0.1 detik antar ikon, mulai setelah 0.2 detik
+const socialContainerVariants = staggerContainer(0.1, 0.2);
+const socialItemVariants = popIn({ y: 10 });
 
 export default function Contact() {
   const [formData, setFormData] = useState({

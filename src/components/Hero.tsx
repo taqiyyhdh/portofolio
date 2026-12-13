@@ -4,43 +4,15 @@ import { DotLottiePlayer } from "@dotlottie/react-player";
 import "@dotlottie/react-player/dist/index.css";
 import { BookText, Sparkles } from "lucide-react";
 import { personalInfo } from "@/data/portofolioData";
-import { motion, Variants } from "framer-motion";
+import { motion } from "framer-motion";
+import { fadeUp, popIn, staggerContainer } from "@/lib/animations";
 
-const containerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.22,
-      delayChildren: 0.1,
-    },
-  },
-};
+// Kolom teks: badge, judul, bio, dan tombol muncul bergantian
+const containerVariants = staggerContainer(0.22, 0.1);
+const itemVariants = fadeUp({ y: 40, duration: 0.9 });
 
-const itemVariants: Variants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.9,
-      ease: [0.16, 1, 0.3, 1],
-    },
-  },
-};
-
-const lottieVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.85 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: {
-      duration: 1.1,
-      delay: 0.2,
-      ease: "easeOut",
-    },
-  },
-};
+// Animasi Lottie membesar perlahan
+const lottieVariants = popIn({ scale: 0.85, duration: 1.1, delay: 0.2, ease: "easeOut" });
 
 export default function Hero() {
   return (

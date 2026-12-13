@@ -3,39 +3,19 @@
 import Image from "next/image";
 import { Code2, ExternalLink } from "lucide-react";
 import { Project } from "@/data/portofolioData";
-import { motion, Variants } from "framer-motion";
+import { motion } from "framer-motion";
+import { fadeUp, popIn, staggerContainer } from "@/lib/animations";
 
 interface ProjectCardProps {
   project: Project;
 }
 
-// Variant animasi masuk untuk tiap kartu (di-trigger oleh parent di Projects.tsx)
-const cardItemVariants: Variants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-  },
-};
+// Animasi masuk tiap kartu (di-trigger oleh parent di Projects.tsx)
+const cardItemVariants = fadeUp({ y: 40, duration: 0.6 });
 
-// Variant untuk animasi staggered badges (tags)
-const badgeContainerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.05 },
-  },
-};
-
-const badgeItemVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.8 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.3 },
-  },
-};
+// Badges (tags), jeda 0.05 detik antar badge
+const badgeContainerVariants = staggerContainer(0.05);
+const badgeItemVariants = popIn();
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   // Memecah judul berdasarkan strip '-' jika ada
