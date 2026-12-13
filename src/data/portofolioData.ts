@@ -18,7 +18,10 @@ export const techStack = [
 ];
 export interface Project {
   id: string;
+  /** Nama proyek, tampil sebagai judul besar di kartu. */
   title: string;
+  /** Keterangan singkat di bawah judul (opsional). */
+  subtitle?: string;
   description: string;
   image: string;
   tags: string[];
@@ -29,7 +32,8 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "1",
-    title: "MiniPOS - Dashboard Analitik & Stok",
+    title: "MiniPOS",
+    subtitle: "Dashboard Analitik & Stok",
     description: "Dashboard Point of Sale (POS) berbasis web. Dilengkapi statistik transaksi, grafik produk terlaris, dan pemantauan stok menipis.",
     image: "/projects/project-1.png",
     tags: ["Next.js", "Tailwind CSS", "TypeScript", "Firebase", "Data Visualization"],
@@ -38,7 +42,8 @@ export const projects: Project[] = [
   },
   {
     id: "2",
-    title: "Kopiqi - Coffee Shop Landing Page",
+    title: "Kopiqi",
+    subtitle: "Coffee Shop Landing Page",
     description: "Landing page modern dan responsif untuk kedai kopi 'Kopiqi'. Menampilkan visual bernuansa hangat dengan navigasi menu.",
     image: "/projects/project-2.png",
     tags: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
@@ -47,7 +52,8 @@ export const projects: Project[] = [
   },
   {
     id: "3",
-    title: "Qyufee - Sistem Kasir & Order Cafe",
+    title: "Qyufee",
+    subtitle: "Sistem Kasir & Order Cafe",
     description: "Sistem kasir interaktif untuk Kafe 'Qyufee'. Memudahkan input pesanan ke keranjang, pencatatan nomor meja, dan data pelanggan.",
     image: "/projects/project-3.png",
     tags: ["React.js", "Vite", "TypeScript", "REST API", "Responsive Design"],

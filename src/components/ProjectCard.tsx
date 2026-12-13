@@ -18,10 +18,8 @@ const badgeContainerVariants = staggerContainer(0.05);
 const badgeItemVariants = popIn();
 
 export default function ProjectCard({ project }: ProjectCardProps) {
-  // Memecah judul berdasarkan strip '-' jika ada
-  const titleParts = project.title.split("-");
-  const mainTitle = titleParts[0]?.trim();
-  const subTitle = titleParts[1]?.trim();
+  const { title, subtitle } = project;
+  const fullTitle = subtitle ? `${title} - ${subtitle}` : title;
 
   return (
     <motion.div
@@ -34,7 +32,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       <div className="relative w-full h-52 sm:h-60 overflow-hidden bg-light-bg dark:bg-dark-bg/80 border-b border-light-border dark:border-dark-border/40 p-2">
         <Image
           src={project.image}
-          alt={project.title}
+          alt={fullTitle}
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
           className="object-contain transition-transform duration-500 group-hover:scale-105"
@@ -45,10 +43,10 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       {/* Detail Proyek */}
       <div className="p-6 flex flex-col flex-1 gap-4">
         <h3 className="text-2xl font-bold text-light-text dark:text-accent-cream group-hover:text-accent-amber transition-colors flex flex-col leading-snug">
-          <span>{mainTitle}</span>
-          {subTitle && (
+          <span>{title}</span>
+          {subtitle && (
             <span className="text-base font-medium text-light-text dark:text-accent-cream/80">
-              {subTitle}
+              {subtitle}
             </span>
           )}
         </h3>
