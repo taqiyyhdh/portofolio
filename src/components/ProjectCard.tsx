@@ -74,7 +74,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         </h3>
 
         {/* Deskripsi: line-clamp-3 untuk mengunci maksimum 3 baris */}
-        <p className="color-light-text dark:text-accent-muted text-sm leading-relaxed flex-1 line-clamp-3">
+        <p className="text-light-text dark:text-accent-muted text-sm leading-relaxed flex-1 line-clamp-3">
           {project.description}
         </p>
 
@@ -118,7 +118,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05, x: 2 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 text-xs font-semibold color-light-text dark:text-accent-muted hover:text-light-text dark:hover:text-accent-cream transition-colors"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-light-text dark:text-accent-muted hover:text-light-text dark:hover:text-accent-cream transition-colors"
             >
               <Code2 className="w-4 h-4" />
               <span>Source Code</span>

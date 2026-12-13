@@ -93,7 +93,7 @@ export default function About() {
               <h3 className="text-xl font-bold">Getting to know me</h3>
             </div>
             
-            <p className="color-light-text dark:text-accent-muted text-base leading-relaxed">
+            <p className="text-light-text dark:text-accent-muted text-base leading-relaxed">
               {personalInfo.aboutBio || personalInfo.bio}
             </p>
 
