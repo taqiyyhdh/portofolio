@@ -3,47 +3,16 @@
 import { useState, FormEvent } from "react";
 import { MessageSquare, ArrowUpRight } from "lucide-react";
 import { contactInfo } from "@/data/portofolioData";
-import { motion, Variants } from "framer-motion";
+import { motion } from "framer-motion";
+import SectionHeading from "@/components/SectionHeading";
+import { fadeUp, popIn, staggerContainer } from "@/lib/animations";
 
-// Variant untuk Header & Subtitle
-const headerVariants: Variants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] },
-  },
-};
+// Card Utama (sedikit membesar sambil naik)
+const cardVariants = fadeUp({ scale: 0.95, delay: 0.1 });
 
-// Variant untuk Card Utamanya
-const cardVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.95, y: 30 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.1 },
-  },
-};
-
-// Variant untuk Staggered Social Icons
-const socialContainerVariants: Variants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.2 },
-  },
-};
-
-const socialItemVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.8, y: 10 },
-  visible: {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    transition: { duration: 0.3 },
-  },
-};
+// Social Icons: jeda 0.1 detik antar ikon, mulai setelah 0.2 detik
+const socialContainerVariants = staggerContainer(0.1, 0.2);
+const socialItemVariants = popIn({ y: 10 });
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -66,23 +35,11 @@ export default function Contact() {
   return (
     <section id="contact" className="py-20 px-6 max-w-4xl mx-auto text-center">
       
-      {/* Section Header */}
-      <motion.div
-        variants={headerVariants}
-        initial="hidden"
-        whileInView="visible"
-        viewport={{ once: true, amount: 0.5 }}
-      >
-        <div className="flex items-center justify-center gap-2 mb-4">
-          <h2 className="text-2xl sm:text-3xl font-bold tracking-wide text-light-text dark:text-accent-cream uppercase">
-            GET IN TOUCH!
-          </h2>
-        </div>
-
-        <p className="text-light-text dark:text-accent-muted text-sm sm:text-base max-w-2xl mx-auto mb-8">
-          Saya selalu terbuka untuk diskusi proyek baru, ide kreatif, atau peluang kolaborasi.
-        </p>
-      </motion.div>
+      <SectionHeading
+        title="Get in Touch!"
+        subtitle="Saya selalu terbuka untuk diskusi proyek baru, ide kreatif, atau peluang kolaborasi."
+        align="center"
+      />
 
       {/* Main CTA Card */}
       <motion.div
@@ -164,7 +121,7 @@ export default function Contact() {
             whileTap={{ scale: 0.98 }}
             initial="rest"
             animate="rest"
-            className="group w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-accent-amber text-dark-bg font-semibold text-sm hover:bg-accent-cream transition-colors duration-300 shadow-lg hover:shadow-[0_0_25px_rgba(217,119,6,0.3)] mt-2 cursor-pointer"
+            className="group w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-accent-amber text-dark-bg font-semibold text-sm hover:bg-accent-cream transition-colors duration-300 shadow-lg hover:shadow-glow hover:shadow-accent-amber/30 mt-2 cursor-pointer"
           >
             <MessageSquare className="w-4 h-4 fill-current" />
             <span>Kirim via WhatsApp</span>
