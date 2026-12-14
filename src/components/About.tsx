@@ -97,16 +97,16 @@ export default function About() {
               whileHover={{ y: -3 }}
               className="inline-flex gap-2 px-3 py-1.5 rounded-full border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card/50 text-sm font-medium text-accent-amber-deep dark:text-accent-amber hover:border-accent-amber/50 transition-colors"
             >
-              <Code2 className="w-6 h-6 text-accent-amber-deep dark:text-accent-amber shrink-0 animate-pulse" />
-              <h4 className="font-bold text-light-text dark:text-accent-cream text-sm animate-pulse">Frontend Focus</h4>
+              <Code2 className="w-6 h-6 text-accent-amber-deep dark:text-accent-amber shrink-0 motion-safe:animate-pulse" />
+              <h4 className="font-bold text-light-text dark:text-accent-cream text-sm">Frontend Focus</h4>
             </motion.div>
 
             <motion.div 
               whileHover={{ y: -3 }}
               className="inline-flex gap-2 px-3 py-1.5 rounded-full border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card/50 text-sm font-medium text-accent-amber-deep dark:text-accent-amber hover:border-accent-amber/50 transition-colors"
             >
-              <Terminal className="w-6 h-6 text-accent-amber-deep dark:text-accent-amber shrink-0 animate-pulse" />
-              <h4 className="font-bold text-light-text dark:text-accent-cream text-sm animate-pulse">Clean Code & UI</h4>
+              <Terminal className="w-6 h-6 text-accent-amber-deep dark:text-accent-amber shrink-0 motion-safe:animate-pulse" />
+              <h4 className="font-bold text-light-text dark:text-accent-cream text-sm">Clean Code & UI</h4>
             </motion.div>
           </div>
 

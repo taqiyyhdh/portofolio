@@ -4,7 +4,7 @@ import { DotLottiePlayer } from "@dotlottie/react-player";
 import "@dotlottie/react-player/dist/index.css";
 import { BookText, Sparkles } from "lucide-react";
 import { personalInfo, socialIcons } from "@/data/portofolioData";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { fadeUp, popIn, staggerContainer } from "@/lib/animations";
 
 // Role dipecah dua baris: kata terakhir diberi warna aksen ("Frontend" + "Developer")
@@ -20,6 +20,9 @@ const itemVariants = fadeUp({ y: 40, duration: 0.9 });
 const lottieVariants = popIn({ scale: 0.85, duration: 1.1, delay: 0.2, ease: "easeOut" });
 
 export default function Hero() {
+  // true bila pengguna memilih "kurangi gerakan" di perangkatnya
+  const shouldReduceMotion = useReducedMotion() ?? false;
+
   return (
     <section id="home" className="min-h-[calc(100vh-4rem)] flex items-center justify-center py-12 px-6">
       <div className="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 items-center gap-8 md:gap-0">
@@ -36,8 +39,8 @@ export default function Hero() {
             variants={itemVariants}
             className="inline-flex gap-2 px-3 py-1.5 rounded-full border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card/50 text-sm font-medium text-light-text dark:text-accent-amber"
           >
-            <Sparkles className="w-4 h-4 animate-pulse" />
-            <span className="animate-pulse">Ready to innovate</span>
+            <Sparkles className="w-4 h-4 motion-safe:animate-pulse" />
+            <span>Ready to innovate</span>
           </motion.div>
 
           {/* Headline Utama: ukuran dibatasi 20% lebar kolom (cqi) agar "Developer" tidak keluar kolom */}
@@ -109,8 +112,8 @@ export default function Hero() {
           >
             <DotLottiePlayer
               src="/hero-animation.lottie"
-              autoplay
-              loop
+              autoplay={!shouldReduceMotion}
+              loop={!shouldReduceMotion}
               className="w-full h-full object-contain"
             />
           </motion.div>
