@@ -67,7 +67,7 @@ export default function Navbar() {
         {/* Logo / Name */}
         <Link 
           href="/" 
-          className="text-xl font-bold tracking-tight text-light-text dark:text-accent-cream hover:text-accent-amber transition-colors"
+          className="text-xl font-bold tracking-tight text-light-text dark:text-accent-cream hover:text-accent-amber-deep dark:hover:text-accent-amber transition-colors"
         >
           {personalInfo.name}
         </Link>
@@ -130,7 +130,7 @@ export default function Navbar() {
           {/* Hamburger Button (Mobile Only) */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="p-1.5 text-light-text dark:text-accent-cream hover:text-accent-amber md:hidden focus:outline-none"
+            className="p-1.5 text-light-text dark:text-accent-cream hover:text-accent-amber-deep dark:hover:text-accent-amber md:hidden focus:outline-none"
             aria-label="Toggle menu"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}

@@ -16,6 +16,7 @@
 
   /* Warna Aksen (Bisa dipakai di kedua mode) */
   --color-accent-amber: #D4A373;   /* Aksen emas/cokelat terang */
+  --color-accent-amber-deep: #8B5E34; /* Aksen amber untuk TEKS di mode terang (kontras ≥4.5:1) */
   --color-accent-cream: #FAEDCD;   /* Teks/tombol aksen */
   --color-accent-muted: #A39385;   /* Teks deskripsi/abu-cokelat */
   --color-light-text: #14110F;     /* Teks utama untuk mode terang */

@@ -70,7 +70,7 @@ export default function Contact() {
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg/60 text-light-text dark:text-accent-muted hover:text-accent-amber hover:border-accent-amber/50 transition-colors duration-200"
+                className="p-2.5 rounded-xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg/60 text-light-text dark:text-accent-muted hover:text-accent-amber-deep dark:hover:text-accent-amber hover:border-accent-amber/50 transition-colors duration-200"
                 aria-label={social.name}
               >
                 <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">

@@ -37,7 +37,7 @@ export default function About() {
           <div className="p-8 rounded-2xl border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card/40 backdrop-blur-sm flex flex-col gap-6">
             
             {/* Getting to know me */}
-            <div className="flex items-center gap-3 text-accent-amber">
+            <div className="flex items-center gap-3 text-accent-amber-deep dark:text-accent-amber">
               <User className="w-6 h-6" />
               <h3 className="text-xl font-bold">Getting to know me</h3>
             </div>
@@ -48,9 +48,9 @@ export default function About() {
 
             {/* Tech Stack */}
             <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-3 text-accent-amber">
+              <div className="flex items-center gap-3 text-accent-amber-deep dark:text-accent-amber">
                 <Boxes className="w-6 h-6" />
-                <h3 className="text-xl font-bold text-accent-amber">Tech Stack</h3>
+                <h3 className="text-xl font-bold text-accent-amber-deep dark:text-accent-amber">Tech Stack</h3>
               </div>
 
               {/* Badges dengan animasi Staggered */}
@@ -64,7 +64,7 @@ export default function About() {
                     variants={badgeItemVariants}
                     whileHover={{ scale: 1.08 }}
                     whileTap={{ scale: 0.95 }}
-                    className="px-3 py-1.5 rounded-full border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg/60 text-light-text dark:text-accent-cream text-sm font-medium hover:border-accent-amber/60 hover:text-accent-amber transition-colors cursor-default"
+                    className="px-3 py-1.5 rounded-full border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg/60 text-light-text dark:text-accent-cream text-sm font-medium hover:border-accent-amber/60 hover:text-accent-amber-deep dark:hover:text-accent-amber transition-colors cursor-default"
                   >
                     {skill}
                   </motion.span>
@@ -95,17 +95,17 @@ export default function About() {
           <div className="flex flex-row gap-2">
             <motion.div 
               whileHover={{ y: -3 }}
-              className="inline-flex gap-2 px-3 py-1.5 rounded-full border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card/50 text-sm font-medium text-accent-amber hover:border-accent-amber/50 transition-colors"
+              className="inline-flex gap-2 px-3 py-1.5 rounded-full border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card/50 text-sm font-medium text-accent-amber-deep dark:text-accent-amber hover:border-accent-amber/50 transition-colors"
             >
-              <Code2 className="w-6 h-6 text-accent-amber shrink-0 animate-pulse" />
+              <Code2 className="w-6 h-6 text-accent-amber-deep dark:text-accent-amber shrink-0 animate-pulse" />
               <h4 className="font-bold text-light-text dark:text-accent-cream text-sm animate-pulse">Frontend Focus</h4>
             </motion.div>
 
             <motion.div 
               whileHover={{ y: -3 }}
-              className="inline-flex gap-2 px-3 py-1.5 rounded-full border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card/50 text-sm font-medium text-accent-amber hover:border-accent-amber/50 transition-colors"
+              className="inline-flex gap-2 px-3 py-1.5 rounded-full border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card/50 text-sm font-medium text-accent-amber-deep dark:text-accent-amber hover:border-accent-amber/50 transition-colors"
             >
-              <Terminal className="w-6 h-6 text-accent-amber shrink-0 animate-pulse" />
+              <Terminal className="w-6 h-6 text-accent-amber-deep dark:text-accent-amber shrink-0 animate-pulse" />
               <h4 className="font-bold text-light-text dark:text-accent-cream text-sm animate-pulse">Clean Code & UI</h4>
             </motion.div>
           </div>

@@ -46,7 +46,7 @@ export default function Hero() {
             className="text-5xl sm:text-7xl font-extrabold tracking-tight leading-none text-left"
           >
             <span className="text-light-text dark:text-accent-cream block mb-2">{roleMain}</span>
-            <span className="text-accent-amber block">{roleAccent}</span>
+            <span className="text-accent-amber-deep dark:text-accent-amber block">{roleAccent}</span>
           </motion.h1>
 
           {/* Bio / Deskripsi */}
@@ -78,7 +78,7 @@ export default function Hero() {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-light-border dark:border-dark-border text-light-text dark:text-accent-cream font-semibold text-sm hover:border-accent-amber hover:text-accent-amber transition-colors bg-light-card dark:bg-dark-card/30"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-light-border dark:border-dark-border text-light-text dark:text-accent-cream font-semibold text-sm hover:border-accent-amber hover:text-accent-amber-deep dark:hover:text-accent-amber transition-colors bg-light-card dark:bg-dark-card/30"
             >
               <svg 
                 className="w-4 h-4 fill-current" 
