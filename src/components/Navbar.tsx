@@ -62,9 +62,11 @@ export default function Navbar() {
       initial={{ y: -50, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className="bg-light-card/80 dark:bg-dark-card/80 border-b border-light-border dark:border-dark-border backdrop-blur-md transition-colors duration-300 sticky top-0 z-50"
+      className="sticky top-0 z-50 px-4 pt-2"
     >
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+      {/* Kapsul navbar mengambang. Tinggi total header tetap 64px (pt-2 + h-14),
+          sesuai min-h-[calc(100vh-4rem)] di Hero. */}
+      <div className="isolate max-w-5xl mx-auto h-14 pl-5 pr-2 flex items-center justify-between gap-4 rounded-full border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card shadow-lg shadow-dark-bg/10 dark:shadow-black/40 transition-colors duration-300">
 
         {/* Logo / Name: selalu satu baris; terpotong "..." bila ruang sangat sempit */}
         <Link
@@ -142,16 +144,16 @@ export default function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Dropdown Menu */}
+      {/* Mobile Dropdown Menu: panel melayang di bawah kapsul, menimpa konten (tidak mendorongnya) */}
       <AnimatePresence>
         {isOpen && (
           <motion.nav
             id="mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="md:hidden bg-light-bg/95 dark:bg-dark-bg/95 border-b border-light-border dark:border-dark-border px-6 py-4 flex flex-col gap-4 text-base font-medium overflow-hidden transition-colors duration-300"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: "easeOut" }}
+            className="md:hidden absolute left-4 right-4 top-full mt-2 rounded-2xl border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card shadow-lg shadow-dark-bg/10 dark:shadow-black/40 px-5 py-4 flex flex-col gap-4 text-base font-medium transition-colors duration-300"
           >
             {NAV_LINKS.map((link) => (
               <Link
