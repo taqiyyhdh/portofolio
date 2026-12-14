@@ -29,7 +29,7 @@ export default function About() {
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.2 }}
-        className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+        className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start lg:items-center"
       >
         
         {/* Kolom Kiri: Deskripsi & Tech Stack (7 Kolom) */}
