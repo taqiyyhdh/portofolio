@@ -107,22 +107,34 @@ export default function Hero() {
           animate="visible"
           className="flex justify-center lg:justify-end w-full mt-8 md:mt-0"
         >
-          <motion.div
-            animate={{ y: [0, -12, 0] }}
-            transition={{
-              duration: 5,
-              repeat: Infinity,
-              ease: "easeInOut"
-            }}
-            className="w-[280px] md:w-[400px] aspect-square max-w-full"
-          >
-            <DotLottiePlayer
-              src="/hero-animation.lottie"
-              autoplay={!shouldReduceMotion}
-              loop={!shouldReduceMotion}
-              className="w-full h-full object-contain"
+          {/* Pembungkus seukuran animasi, tempat bayangan diposisikan */}
+          <div className="relative w-[280px] md:w-[400px] aspect-square max-w-full">
+            {/* Bayangan "lantai" yang mengecil saat animasi naik dan membesar saat turun.
+                Mode gelap memakai amber tipis karena bayangan gelap tidak terlihat di latar gelap. */}
+            <motion.div
+              aria-hidden="true"
+              animate={shouldReduceMotion ? undefined : { scaleX: [1, 0.82, 1], opacity: [1, 0.55, 1] }}
+              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              className="pointer-events-none absolute left-1/2 -translate-x-1/2 bottom-[14%] w-[62%] h-7 rounded-[50%] bg-light-text/25 dark:bg-accent-amber/20 blur-[14px]"
             />
-          </motion.div>
+
+            <motion.div
+              animate={{ y: [0, -12, 0] }}
+              transition={{
+                duration: 5,
+                repeat: Infinity,
+                ease: "easeInOut"
+              }}
+              className="relative w-full h-full"
+            >
+              <DotLottiePlayer
+                src="/hero-animation.lottie"
+                autoplay={!shouldReduceMotion}
+                loop={!shouldReduceMotion}
+                className="w-full h-full object-contain"
+              />
+            </motion.div>
+          </div>
         </motion.div>
 
       </div>
