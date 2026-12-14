@@ -87,11 +87,14 @@ export default function Contact() {
         {/* Form WhatsApp Area */}
         <form onSubmit={handleSubmit} className="w-full max-w-md space-y-4 text-left">
           <div>
-            <label className="block text-xs font-semibold text-light-text dark:text-accent-cream uppercase tracking-wider mb-1.5">
+            <label htmlFor="contact-name" className="block text-xs font-semibold text-light-text dark:text-accent-cream uppercase tracking-wider mb-1.5">
               Nama
             </label>
             <input
+              id="contact-name"
+              name="name"
               type="text"
+              autoComplete="name"
               required
               placeholder="Masukkan nama kamu"
               value={formData.name}
@@ -101,10 +104,12 @@ export default function Contact() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-light-text dark:text-accent-cream uppercase tracking-wider mb-1.5">
+            <label htmlFor="contact-message" className="block text-xs font-semibold text-light-text dark:text-accent-cream uppercase tracking-wider mb-1.5">
               Pesan
             </label>
             <textarea
+              id="contact-message"
+              name="message"
               required
               rows={3}
               placeholder="Tuliskan pesan kamu di sini..."
