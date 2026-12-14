@@ -1,3 +1,17 @@
+import {
+  type SimpleIcon,
+  siCss,
+  siGit,
+  siHtml5,
+  siJavascript,
+  siNextdotjs,
+  siReact,
+  siTailwindcss,
+  siTypescript,
+  siVercel,
+  siVite,
+} from "simple-icons";
+
 export const personalInfo = {
   name: "Taqiyyah Adha",
   role: "Frontend Developer",
@@ -8,14 +22,34 @@ export const personalInfo = {
   location: "Padang, Indonesia",
 };
 
-export const techStack = [
-  "HTML / CSS",
-  "JavaScript",
-  "TypeScript",
-  "Tailwind CSS",
-  "React / Next.js",
-  "Git / VS Code",
+export interface TechItem {
+  name: string;
+  /** Path SVG logo (viewBox 0 0 24 24) dari Simple Icons. */
+  iconPath: string;
+  /** Warna asli merek untuk logo; kosong bila hitam/putih (logo lalu memakai warna teks tema). */
+  brandColor?: string;
+}
+
+const tech = (name: string, icon: SimpleIcon): TechItem => ({
+  name,
+  iconPath: icon.path,
+  brandColor: ["000000", "FFFFFF"].includes(icon.hex) ? undefined : `#${icon.hex}`,
+});
+
+// Urutan: fondasi web → library/framework → styling → tooling → deployment
+export const techStack: TechItem[] = [
+  tech("HTML", siHtml5),
+  tech("CSS", siCss),
+  tech("JavaScript", siJavascript),
+  tech("TypeScript", siTypescript),
+  tech("React", siReact),
+  tech("Next.js", siNextdotjs),
+  tech("Tailwind CSS", siTailwindcss),
+  tech("Vite", siVite),
+  tech("Git", siGit),
+  tech("Vercel", siVercel),
 ];
+
 export interface Project {
   id: string;
   /** Nama proyek, tampil sebagai judul besar di kartu. */
