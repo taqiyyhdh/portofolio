@@ -42,7 +42,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
 
       {/* Detail Proyek */}
       <div className="p-6 flex flex-col flex-1 gap-4">
-        <h3 className="text-2xl font-bold text-light-text dark:text-accent-cream group-hover:text-accent-amber transition-colors flex flex-col leading-snug">
+        <h3 className="text-2xl font-bold text-light-text dark:text-accent-cream group-hover:text-accent-amber-deep dark:group-hover:text-accent-amber transition-colors flex flex-col leading-snug">
           <span>{title}</span>
           {subtitle && (
             <span className="text-base font-medium text-light-text dark:text-accent-cream/80">
@@ -82,7 +82,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05, x: 2 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-light-text dark:text-accent-cream hover:text-accent-amber transition-colors"
+              className="inline-flex items-center gap-2 py-3.5 -my-3.5 text-xs font-semibold text-light-text dark:text-accent-cream hover:text-accent-amber-deep dark:hover:text-accent-amber transition-colors"
             >
               <ExternalLink className="w-4 h-4" />
               <span>Live Demo</span>
@@ -96,7 +96,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05, x: 2 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 text-xs font-semibold text-light-text/70 dark:text-accent-muted hover:text-light-text dark:hover:text-accent-cream transition-colors"
+              className="inline-flex items-center gap-2 py-3.5 -my-3.5 text-xs font-semibold text-light-text/70 dark:text-accent-muted hover:text-light-text dark:hover:text-accent-cream transition-colors"
             >
               <Code2 className="w-4 h-4" />
               <span>Source Code</span>

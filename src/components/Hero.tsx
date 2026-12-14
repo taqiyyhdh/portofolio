@@ -4,7 +4,7 @@ import { DotLottiePlayer } from "@dotlottie/react-player";
 import "@dotlottie/react-player/dist/index.css";
 import { BookText, Sparkles } from "lucide-react";
 import { personalInfo, socialIcons } from "@/data/portofolioData";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { fadeUp, popIn, staggerContainer } from "@/lib/animations";
 
 // Role dipecah dua baris: kata terakhir diberi warna aksen ("Frontend" + "Developer")
@@ -20,6 +20,9 @@ const itemVariants = fadeUp({ y: 40, duration: 0.9 });
 const lottieVariants = popIn({ scale: 0.85, duration: 1.1, delay: 0.2, ease: "easeOut" });
 
 export default function Hero() {
+  // true bila pengguna memilih "kurangi gerakan" di perangkatnya
+  const shouldReduceMotion = useReducedMotion() ?? false;
+
   return (
     <section id="home" className="min-h-[calc(100vh-4rem)] flex items-center justify-center py-12 px-6">
       <div className="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 items-center gap-8 md:gap-0">
@@ -29,24 +32,24 @@ export default function Hero() {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="flex flex-col items-start gap-6 pl-4 md:pl-8"
+          className="@container flex flex-col items-start gap-6 pl-4 md:pl-8"
         >
           {/* Badge Status */}
           <motion.div 
             variants={itemVariants}
             className="inline-flex gap-2 px-3 py-1.5 rounded-full border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card/50 text-sm font-medium text-light-text dark:text-accent-amber"
           >
-            <Sparkles className="w-4 h-4 animate-pulse" />
-            <span className="animate-pulse">Ready to innovate</span>
+            <Sparkles className="w-4 h-4 motion-safe:animate-pulse" />
+            <span>Ready to innovate</span>
           </motion.div>
 
-          {/* Headline Utama */}
-          <motion.h1 
+          {/* Headline Utama: ukuran dibatasi 20% lebar kolom (cqi) agar "Developer" tidak keluar kolom */}
+          <motion.h1
             variants={itemVariants}
-            className="text-5xl sm:text-7xl font-extrabold tracking-tight leading-none text-left"
+            className="text-[length:min(3rem,20cqi)] sm:text-[length:min(4.5rem,20cqi)] font-extrabold tracking-tight leading-none text-left"
           >
             <span className="text-light-text dark:text-accent-cream block mb-2">{roleMain}</span>
-            <span className="text-accent-amber block">{roleAccent}</span>
+            <span className="text-accent-amber-deep dark:text-accent-amber block">{roleAccent}</span>
           </motion.h1>
 
           {/* Bio / Deskripsi */}
@@ -78,7 +81,7 @@ export default function Hero() {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-light-border dark:border-dark-border text-light-text dark:text-accent-cream font-semibold text-sm hover:border-accent-amber hover:text-accent-amber transition-colors bg-light-card dark:bg-dark-card/30"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-light-border dark:border-dark-border text-light-text dark:text-accent-cream font-semibold text-sm hover:border-accent-amber hover:text-accent-amber-deep dark:hover:text-accent-amber transition-colors bg-light-card dark:bg-dark-card/30"
             >
               <svg 
                 className="w-4 h-4 fill-current" 
@@ -109,8 +112,8 @@ export default function Hero() {
           >
             <DotLottiePlayer
               src="/hero-animation.lottie"
-              autoplay
-              loop
+              autoplay={!shouldReduceMotion}
+              loop={!shouldReduceMotion}
               className="w-full h-full object-contain"
             />
           </motion.div>

@@ -15,6 +15,8 @@ const NAV_LINKS = [
   { name: "Contact", href: "#contact" },
 ];
 
+const RESUME_URL = "/resume.pdf";
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [hoveredPath, setHoveredPath] = useState<string | null>(null);
@@ -62,12 +64,12 @@ export default function Navbar() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="bg-light-card/80 dark:bg-dark-card/80 border-b border-light-border dark:border-dark-border backdrop-blur-md transition-colors duration-300 sticky top-0 z-50"
     >
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
 
-        {/* Logo / Name */}
-        <Link 
-          href="/" 
-          className="text-xl font-bold tracking-tight text-light-text dark:text-accent-cream hover:text-accent-amber transition-colors"
+        {/* Logo / Name: selalu satu baris; terpotong "..." bila ruang sangat sempit */}
+        <Link
+          href="/"
+          className="min-w-0 truncate text-xl font-bold tracking-tight text-light-text dark:text-accent-cream hover:text-accent-amber-deep dark:hover:text-accent-amber transition-colors"
         >
           {personalInfo.name}
         </Link>
@@ -110,18 +112,18 @@ export default function Navbar() {
         </nav>
 
         {/* Right Side: ThemeToggle, Resume & Hamburger Button */}
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-3">
           {/* Tombol Sakelar Tema */}
           <ThemeToggle />
 
-          {/* Tombol Resume */}
+          {/* Tombol Resume (desktop); di HP tombol ini ada di dalam menu hamburger */}
           <motion.a
-            href="/resume.pdf"
+            href={RESUME_URL}
             target="_blank"
             rel="noopener noreferrer"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
-            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold rounded-full bg-accent-amber dark:bg-accent-cream text-dark-bg hover:opacity-90 transition-opacity shadow-sm"
+            className="hidden md:inline-flex items-center gap-1.5 px-4 py-2 text-sm font-bold rounded-full bg-accent-amber dark:bg-accent-cream text-dark-bg hover:opacity-90 transition-opacity shadow-sm"
           >
             <span>Resume</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
@@ -130,8 +132,10 @@ export default function Navbar() {
           {/* Hamburger Button (Mobile Only) */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="p-1.5 text-light-text dark:text-accent-cream hover:text-accent-amber md:hidden focus:outline-none"
+            className="p-1.5 rounded-lg text-light-text dark:text-accent-cream hover:text-accent-amber-deep dark:hover:text-accent-amber md:hidden"
             aria-label="Toggle menu"
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -141,7 +145,8 @@ export default function Navbar() {
       {/* Mobile Dropdown Menu */}
       <AnimatePresence>
         {isOpen && (
-          <motion.nav 
+          <motion.nav
+            id="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
@@ -165,6 +170,18 @@ export default function Navbar() {
                 {link.name}
               </Link>
             ))}
+
+            {/* Tombol Resume versi HP: lebar penuh di bawah daftar link */}
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsOpen(false)}
+              className="mt-2 inline-flex items-center justify-center gap-1.5 w-full py-3 text-sm font-bold rounded-full bg-accent-amber dark:bg-accent-cream text-dark-bg hover:opacity-90 transition-opacity shadow-sm"
+            >
+              <span>Resume</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
           </motion.nav>
         )}
       </AnimatePresence>

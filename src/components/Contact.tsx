@@ -51,7 +51,7 @@ export default function Contact() {
       >
         
         {/* Socials (Clickable) */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full px-2">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full">
           
           {/* Social Icons dengan Staggered Animation */}
           <motion.div
@@ -59,7 +59,7 @@ export default function Contact() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="flex items-center gap-3"
+            className="flex flex-wrap items-center justify-center gap-3"
           >
             {contactInfo.socials.map((social, idx) => (
               <motion.a
@@ -70,7 +70,7 @@ export default function Contact() {
                 href={social.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="p-2.5 rounded-xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg/60 text-light-text dark:text-accent-muted hover:text-accent-amber hover:border-accent-amber/50 transition-colors duration-200"
+                className="p-2.5 rounded-xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg/60 text-light-text dark:text-accent-muted hover:text-accent-amber-deep dark:hover:text-accent-amber hover:border-accent-amber/50 transition-colors duration-200"
                 aria-label={social.name}
               >
                 <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
@@ -87,11 +87,14 @@ export default function Contact() {
         {/* Form WhatsApp Area */}
         <form onSubmit={handleSubmit} className="w-full max-w-md space-y-4 text-left">
           <div>
-            <label className="block text-xs font-semibold text-light-text dark:text-accent-cream uppercase tracking-wider mb-1.5">
+            <label htmlFor="contact-name" className="block text-xs font-semibold text-light-text dark:text-accent-cream uppercase tracking-wider mb-1.5">
               Nama
             </label>
             <input
+              id="contact-name"
+              name="name"
               type="text"
+              autoComplete="name"
               required
               placeholder="Masukkan nama kamu"
               value={formData.name}
@@ -101,10 +104,12 @@ export default function Contact() {
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-light-text dark:text-accent-cream uppercase tracking-wider mb-1.5">
+            <label htmlFor="contact-message" className="block text-xs font-semibold text-light-text dark:text-accent-cream uppercase tracking-wider mb-1.5">
               Pesan
             </label>
             <textarea
+              id="contact-message"
+              name="message"
               required
               rows={3}
               placeholder="Tuliskan pesan kamu di sini..."

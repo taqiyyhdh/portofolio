@@ -5,15 +5,19 @@ import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 
+// Header dan footer berada di luar <main> agar landmark "banner" dan "contentinfo"
+// dikenali screen reader. Warna latar dan teks diwarisi dari <body> di layout.tsx.
 export default function Home() {
   return (
-    <main className="min-h-screen bg-light-bg dark:bg-dark-bg text-light-text dark:text-accent-cream">
+    <>
       <Navbar />
-      <Hero />
-      <About />
-      <Projects />
-      <Contact />
+      <main className="flex-1">
+        <Hero />
+        <About />
+        <Projects />
+        <Contact />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }
