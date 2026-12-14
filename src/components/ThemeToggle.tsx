@@ -31,7 +31,7 @@ export function ThemeToggle() {
   return (
     <button
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className={`${toggleBaseClass} relative flex items-center justify-center hover:opacity-80 transition-opacity focus:outline-none`}
+      className={`${toggleBaseClass} relative flex items-center justify-center hover:opacity-80 transition-opacity`}
       aria-label="Toggle Theme"
     >
       <motion.div

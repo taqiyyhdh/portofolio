@@ -130,8 +130,10 @@ export default function Navbar() {
           {/* Hamburger Button (Mobile Only) */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="p-1.5 text-light-text dark:text-accent-cream hover:text-accent-amber-deep dark:hover:text-accent-amber md:hidden focus:outline-none"
+            className="p-1.5 rounded-lg text-light-text dark:text-accent-cream hover:text-accent-amber-deep dark:hover:text-accent-amber md:hidden"
             aria-label="Toggle menu"
+            aria-expanded={isOpen}
+            aria-controls="mobile-menu"
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -141,7 +143,8 @@ export default function Navbar() {
       {/* Mobile Dropdown Menu */}
       <AnimatePresence>
         {isOpen && (
-          <motion.nav 
+          <motion.nav
+            id="mobile-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}

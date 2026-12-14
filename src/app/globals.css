@@ -26,7 +26,20 @@
   --shadow-glow: 0 0 25px 0 rgb(0 0 0 / 0.15);
 }
 
-/* 2. Font Geist dari next/font (variabel dipasang di <html> pada layout.tsx).
+/* 2. Cincin fokus keyboard yang seragam untuk semua link dan tombol.
+      Di @layer base agar kelas utilitas (mis. focus:outline-none pada input) tetap bisa menimpanya. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-accent-amber-deep);
+    outline-offset: 2px;
+  }
+
+  .dark :focus-visible {
+    outline-color: var(--color-accent-amber);
+  }
+}
+
+/* 3. Font Geist dari next/font (variabel dipasang di <html> pada layout.tsx).
       `inline` diperlukan agar nilai var() dibaca di elemen tempat variabel itu dipasang. */
 @theme inline {
   --font-sans: var(--font-geist-sans);
