@@ -5,6 +5,7 @@ import { Code2, ExternalLink } from "lucide-react";
 import { Project } from "@/data/portofolioData";
 import { motion } from "framer-motion";
 import { fadeUp, popIn, staggerContainer } from "@/lib/animations";
+import { buttonPrimary, buttonSecondary } from "@/lib/buttonStyles";
 
 interface ProjectCardProps {
   project: Project;
@@ -73,16 +74,16 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           ))}
         </motion.div>
 
-        {/* Action Links */}
-        <div className="flex items-center gap-4 pt-4 border-t border-light-border dark:border-dark-border/60">
+        {/* Tombol Aksi: berbagi baris; turun ke baris sendiri bila kartu terlalu sempit */}
+        <div className="flex flex-wrap gap-3 pt-4 border-t border-light-border dark:border-dark-border/60">
           {project.demoLink && (
             <motion.a
               href={project.demoLink}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.05, x: 2 }}
+              whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 py-3.5 -my-3.5 text-xs font-semibold text-light-text dark:text-accent-cream hover:text-accent-amber-deep dark:hover:text-accent-amber transition-colors"
+              className={`${buttonPrimary} px-4 flex-1 min-w-fit`}
             >
               <ExternalLink className="w-4 h-4" />
               <span>Live Demo</span>
@@ -94,9 +95,9 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               href={project.githubLink}
               target="_blank"
               rel="noopener noreferrer"
-              whileHover={{ scale: 1.05, x: 2 }}
+              whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 py-3.5 -my-3.5 text-xs font-semibold text-light-text/70 dark:text-accent-muted hover:text-light-text dark:hover:text-accent-cream transition-colors"
+              className={`${buttonSecondary} px-4 flex-1 min-w-fit`}
             >
               <Code2 className="w-4 h-4" />
               <span>Source Code</span>

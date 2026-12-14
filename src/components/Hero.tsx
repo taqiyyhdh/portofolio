@@ -6,6 +6,7 @@ import { BookText, Sparkles } from "lucide-react";
 import { personalInfo, socialIcons } from "@/data/portofolioData";
 import { motion, useReducedMotion } from "framer-motion";
 import { fadeUp, popIn, staggerContainer } from "@/lib/animations";
+import { buttonPrimary, buttonSecondary } from "@/lib/buttonStyles";
 
 // Role dipecah dua baris: kata terakhir diberi warna aksen ("Frontend" + "Developer")
 const roleWords = personalInfo.role.split(" ");
@@ -69,7 +70,7 @@ export default function Hero() {
               href="#projects"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-accent-amber text-dark-bg font-bold text-sm hover:bg-accent-cream transition-colors shadow-md"
+              className={`${buttonPrimary} px-6`}
             >
               <BookText className="w-4 h-4" />
               <span>Projects</span>
@@ -81,7 +82,7 @@ export default function Hero() {
               rel="noopener noreferrer"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-light-border dark:border-dark-border text-light-text dark:text-accent-cream font-semibold text-sm hover:border-accent-amber hover:text-accent-amber-deep dark:hover:text-accent-amber transition-colors bg-light-card dark:bg-dark-card/30"
+              className={`${buttonSecondary} px-6`}
             >
               <svg 
                 className="w-4 h-4 fill-current" 
