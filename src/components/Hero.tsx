@@ -24,17 +24,21 @@ export default function Hero() {
   // true bila pengguna memilih "kurangi gerakan" di perangkatnya
   const shouldReduceMotion = useReducedMotion() ?? false;
 
+  // Section setinggi layar hanya mulai md; di HP tingginya mengikuti konten.
+  // Mulai md, lebar dan padding meniru kapsul navbar (px-4 + max-w-5xl + px-5),
+  // sehingga tepi kiri teks Hero sejajar dengan nama di navbar. Di HP tetap 24px seperti section lain.
   return (
-    <section id="home" className="min-h-[calc(100vh-4rem)] flex items-center justify-center py-12 px-6">
-      <div className="max-w-6xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 items-center gap-8 md:gap-0">
+    <section id="home" className="md:min-h-[calc(100vh-4rem)] flex items-center justify-center py-12 md:px-4">
+      <div className="max-w-5xl mx-auto w-full px-6 md:px-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1fr_400px] items-center gap-8 md:gap-0 lg:gap-x-8">
 
         {/* Kolom Kiri: Teks & Action */}
         <motion.div 
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="@container flex flex-col items-start gap-6 pl-4 md:pl-8"
+          className="@container flex flex-col items-start"
         >
+          {/* Jarak bertingkat: badge–judul 20px, judul–bio 24px, bio–tombol 40px */}
           {/* Badge Status */}
           <motion.div 
             variants={itemVariants}
@@ -47,7 +51,7 @@ export default function Hero() {
           {/* Headline Utama: ukuran dibatasi 20% lebar kolom (cqi) agar "Developer" tidak keluar kolom */}
           <motion.h1
             variants={itemVariants}
-            className="text-[length:min(3rem,20cqi)] sm:text-[length:min(4.5rem,20cqi)] font-extrabold tracking-tight leading-none text-left"
+            className="mt-5 text-[length:min(3rem,20cqi)] sm:text-[length:min(4.5rem,20cqi)] font-extrabold tracking-tight leading-none text-left"
           >
             <span className="text-light-text dark:text-accent-cream block mb-2">{roleMain}</span>
             <span className="text-accent-amber-deep dark:text-accent-amber block">{roleAccent}</span>
@@ -56,7 +60,7 @@ export default function Hero() {
           {/* Bio / Deskripsi */}
           <motion.p 
             variants={itemVariants}
-            className="max-w-xl text-base sm:text-lg text-light-text dark:text-accent-muted leading-relaxed text-left"
+            className="mt-6 max-w-xl text-base sm:text-lg text-light-text dark:text-accent-muted leading-relaxed text-left"
           >
             {personalInfo.bio}
           </motion.p>
@@ -64,7 +68,7 @@ export default function Hero() {
           {/* Area Tombol Call to Action */}
           <motion.div 
             variants={itemVariants}
-            className="flex flex-wrap items-center gap-4 pt-2"
+            className="mt-10 flex flex-wrap items-center gap-4"
           >
             <motion.a
               href="#projects"
@@ -95,12 +99,13 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        {/* Kolom Kanan: Lottie + Floating Loop Effect */}
+        {/* Kolom Kanan: Lottie + Floating Loop Effect. Mulai lg kolom ini tetap 400px dan rata kanan,
+            sehingga jaraknya ke tepi kanan sama dengan jarak teks ke tepi kiri (bio muat 3 baris). */}
         <motion.div 
           variants={lottieVariants}
           initial="hidden"
           animate="visible"
-          className="flex justify-center md:justify-center w-full mt-8 md:mt-0"
+          className="flex justify-center lg:justify-end w-full mt-8 md:mt-0"
         >
           <motion.div
             animate={{ y: [0, -12, 0] }}
@@ -109,7 +114,7 @@ export default function Hero() {
               repeat: Infinity,
               ease: "easeInOut"
             }}
-            className="w-[400px] h-[400px] max-w-full"
+            className="w-[280px] md:w-[400px] aspect-square max-w-full"
           >
             <DotLottiePlayer
               src="/hero-animation.lottie"
