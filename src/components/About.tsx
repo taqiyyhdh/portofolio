@@ -63,7 +63,6 @@ export default function About() {
                     key={index}
                     variants={badgeItemVariants}
                     whileHover={{ scale: 1.08 }}
-                    whileTap={{ scale: 0.95 }}
                     className="px-3 py-1.5 rounded-full border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg/60 text-light-text dark:text-accent-cream text-sm font-medium hover:border-accent-amber/60 hover:text-accent-amber-deep dark:hover:text-accent-amber transition-colors cursor-default"
                   >
                     {skill}
