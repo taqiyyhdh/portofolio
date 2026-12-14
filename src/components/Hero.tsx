@@ -29,7 +29,7 @@ export default function Hero() {
           variants={containerVariants}
           initial="hidden"
           animate="visible"
-          className="flex flex-col items-start gap-6 pl-4 md:pl-8"
+          className="@container flex flex-col items-start gap-6 pl-4 md:pl-8"
         >
           {/* Badge Status */}
           <motion.div 
@@ -40,10 +40,10 @@ export default function Hero() {
             <span className="animate-pulse">Ready to innovate</span>
           </motion.div>
 
-          {/* Headline Utama */}
-          <motion.h1 
+          {/* Headline Utama: ukuran dibatasi 20% lebar kolom (cqi) agar "Developer" tidak keluar kolom */}
+          <motion.h1
             variants={itemVariants}
-            className="text-5xl sm:text-7xl font-extrabold tracking-tight leading-none text-left"
+            className="text-[length:min(3rem,20cqi)] sm:text-[length:min(4.5rem,20cqi)] font-extrabold tracking-tight leading-none text-left"
           >
             <span className="text-light-text dark:text-accent-cream block mb-2">{roleMain}</span>
             <span className="text-accent-amber-deep dark:text-accent-amber block">{roleAccent}</span>

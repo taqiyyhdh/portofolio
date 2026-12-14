@@ -51,7 +51,7 @@ export default function Contact() {
       >
         
         {/* Socials (Clickable) */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full px-2">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full">
           
           {/* Social Icons dengan Staggered Animation */}
           <motion.div
@@ -59,7 +59,7 @@ export default function Contact() {
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
-            className="flex items-center gap-3"
+            className="flex flex-wrap items-center justify-center gap-3"
           >
             {contactInfo.socials.map((social, idx) => (
               <motion.a

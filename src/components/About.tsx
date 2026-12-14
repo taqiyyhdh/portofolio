@@ -80,7 +80,7 @@ export default function About() {
 
           {/* Foto Profil dengan Hover Animation */}
           <div 
-            className="relative w-64 h-64 rounded-full p-1 border-2 border-accent-amber/50 bg-light-card dark:bg-dark-card/40 overflow-hidden shadow-xl group cursor-pointer"
+            className="relative w-64 max-w-full aspect-square rounded-full p-1 border-2 border-accent-amber/50 bg-light-card dark:bg-dark-card/40 overflow-hidden shadow-xl group cursor-pointer"
           >
             <Image
               src="/profile.jpeg"
@@ -92,7 +92,7 @@ export default function About() {
           </div>
 
           {/* Badges Highlight */}
-          <div className="flex flex-row gap-2">
+          <div className="flex flex-wrap justify-center gap-2">
             <motion.div 
               whileHover={{ y: -3 }}
               className="inline-flex gap-2 px-3 py-1.5 rounded-full border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card/50 text-sm font-medium text-accent-amber-deep dark:text-accent-amber hover:border-accent-amber/50 transition-colors"
