@@ -1,11 +1,11 @@
 "use client";
 
-import { User, Terminal, Code2, Boxes } from "lucide-react";
+import { User, Terminal, Code2 } from "lucide-react";
 import Image from "next/image";
-import { personalInfo, techStack } from "@/data/portofolioData";
+import { personalInfo } from "@/data/portofolioData";
 import { motion } from "framer-motion";
 import SectionHeading from "@/components/SectionHeading";
-import { fadeUp, popIn, staggerContainer } from "@/lib/animations";
+import { fadeUp, staggerContainer } from "@/lib/animations";
 
 // Container Utama (Grid Kiri & Kanan), jeda 0.2 detik antar kolom
 const containerVariants = staggerContainer(0.2);
@@ -13,9 +13,6 @@ const containerVariants = staggerContainer(0.2);
 // Kartu Utama (Fade In Slide Up)
 const cardVariants = fadeUp({ y: 40, duration: 0.8 });
 
-// Tech Stack Badges, jeda 0.1 detik antar badge (10 badge, total ±1 detik)
-const badgeContainerVariants = staggerContainer(0.1);
-const badgeItemVariants = popIn({ y: 15, duration: 0.4, ease: "easeOut" });
 
 export default function About() {
   return (
@@ -32,7 +29,7 @@ export default function About() {
         className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start lg:items-center"
       >
         
-        {/* Kolom Kiri: Deskripsi & Tech Stack (7 Kolom) */}
+        {/* Kolom Kiri: Deskripsi (7 Kolom); tech stack ada di section sendiri */}
         <motion.div variants={cardVariants} className="lg:col-span-7 flex flex-col gap-4">
           <div className="p-8 rounded-2xl border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card/40 backdrop-blur-sm flex flex-col gap-6">
             
@@ -45,47 +42,6 @@ export default function About() {
             <p className="text-light-text dark:text-accent-muted text-base leading-relaxed">
               {personalInfo.aboutBio || personalInfo.bio}
             </p>
-
-            {/* Tech Stack */}
-            <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-3 text-accent-amber-deep dark:text-accent-amber">
-                <Boxes className="w-6 h-6" />
-                <h3 className="text-xl font-bold text-accent-amber-deep dark:text-accent-amber">Tech Stack</h3>
-              </div>
-
-              {/* Ubin logo dengan animasi Staggered: 3 kolom di HP, 5 kolom mulai layar sm */}
-              <motion.div
-                variants={badgeContainerVariants}
-                className="grid grid-cols-3 sm:grid-cols-5 gap-2 sm:gap-3 pt-2"
-              >
-                {techStack.map((tech) => (
-                  <motion.div
-                    key={tech.name}
-                    variants={badgeItemVariants}
-                    whileHover={{ y: -3 }}
-                    style={tech.brandColor ? ({ "--brand": tech.brandColor } as React.CSSProperties) : undefined}
-                    className="flex flex-col items-center justify-center gap-2 px-2 py-3 rounded-xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg/60 text-center hover:border-accent-amber/60 transition-colors cursor-default"
-                  >
-                    {/* Logo berwarna merek: sedikit digelapkan di mode terang dan dicerahkan di mode gelap
-                        agar tetap terlihat. Merek hitam/putih (Next.js, Vercel) memakai warna teks. */}
-                    <svg
-                      viewBox="0 0 24 24"
-                      aria-hidden="true"
-                      className={`w-8 h-8 shrink-0 fill-current ${
-                        tech.brandColor
-                          ? "text-[color:color-mix(in_oklab,var(--brand),black_30%)] dark:text-[color:color-mix(in_oklab,var(--brand),white_20%)]"
-                          : "text-light-text dark:text-accent-cream"
-                      }`}
-                    >
-                      <path d={tech.iconPath} />
-                    </svg>
-                    <span className="text-xs font-medium leading-tight text-light-text dark:text-accent-cream">
-                      {tech.name}
-                    </span>
-                  </motion.div>
-                ))}
-              </motion.div>
-            </div>
 
           </div>
         </motion.div>

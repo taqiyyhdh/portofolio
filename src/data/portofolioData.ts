@@ -1,11 +1,19 @@
 import {
   type SimpleIcon,
   siCss,
+  siExpress,
+  siFirebase,
   siGit,
+  siGithub,
   siHtml5,
   siJavascript,
+  siMysql,
   siNextdotjs,
+  siNodedotjs,
+  siPostgresql,
+  siPostman,
   siReact,
+  siSupabase,
   siTailwindcss,
   siTypescript,
   siVercel,
@@ -28,26 +36,76 @@ export interface TechItem {
   iconPath: string;
   /** Warna asli merek untuk logo; kosong bila hitam/putih (logo lalu memakai warna teks tema). */
   brandColor?: string;
+  /** Logo resmi berwarna penuh (file di /public/tech), dipakai menggantikan iconPath bila logo Simple Icons hanya berupa garis. */
+  iconSrc?: string;
+  /** true = logo ditaruh di kotak berisi warna teks (untuk merek yang logonya hanya tulisan tipis, seperti Express). */
+  filledBadge?: boolean;
+  /** Warna kotak di belakang logo iconSrc berwarna putih (untuk logo bergaris seperti lumba-lumba MySQL). */
+  badgeColor?: string;
 }
+
+// Merek yang warnanya nyaris hitam atau nyaris putih (Express #0A0A0A, GitHub #181717) tidak terlihat
+// di salah satu tema, jadi diperlakukan seperti merek hitam/putih dan memakai warna teks.
+const isNearBlackOrWhite = (hex: string) => {
+  const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  const brightness = (r * 299 + g * 587 + b * 114) / 1000;
+  return brightness < 40 || brightness > 235;
+};
 
 const tech = (name: string, icon: SimpleIcon): TechItem => ({
   name,
   iconPath: icon.path,
-  brandColor: ["000000", "FFFFFF"].includes(icon.hex) ? undefined : `#${icon.hex}`,
+  brandColor: isNearBlackOrWhite(icon.hex) ? undefined : `#${icon.hex}`,
 });
 
-// Urutan: fondasi web → library/framework → styling → tooling → deployment
-export const techStack: TechItem[] = [
-  tech("HTML", siHtml5),
-  tech("CSS", siCss),
-  tech("JavaScript", siJavascript),
-  tech("TypeScript", siTypescript),
-  tech("React", siReact),
-  tech("Next.js", siNextdotjs),
-  tech("Tailwind CSS", siTailwindcss),
-  tech("Vite", siVite),
-  tech("Git", siGit),
-  tech("Vercel", siVercel),
+export interface TechGroup {
+  /** Nama kelompok, tampil sebagai label kecil "// nama" di atas ubin logo. */
+  name: string;
+  items: TechItem[];
+}
+
+// Tiap baris berisi satu atau lebih kelompok dan ditampilkan rata tengah di section Tech Stack
+export const techStackRows: TechGroup[][] = [
+  [
+    {
+      name: "Frontend",
+      items: [
+        tech("HTML", siHtml5),
+        tech("CSS", siCss),
+        tech("JavaScript", siJavascript),
+        tech("TypeScript", siTypescript),
+        tech("React", siReact),
+        tech("Next.js", siNextdotjs),
+        tech("Vite", siVite),
+        tech("Tailwind CSS", siTailwindcss),
+      ],
+    },
+  ],
+  [
+    {
+      name: "Backend & Database",
+      items: [
+        { ...tech("Node.js", siNodedotjs), iconSrc: "/tech/nodejs.svg" },
+        { ...tech("Express", siExpress), filledBadge: true },
+        { ...tech("MySQL", siMysql), iconSrc: "/tech/mysql.svg", badgeColor: "#00758F" },
+        { ...tech("PostgreSQL", siPostgresql), iconSrc: "/tech/postgresql.svg" },
+      ],
+    },
+    {
+      name: "Cloud",
+      items: [
+        tech("Supabase", siSupabase),
+        { ...tech("Firebase", siFirebase), iconSrc: "/tech/firebase.svg" },
+        tech("Vercel", siVercel),
+      ],
+    },
+  ],
+  [
+    {
+      name: "Tools",
+      items: [tech("Git", siGit), tech("GitHub", siGithub), tech("Postman", siPostman)],
+    },
+  ],
 ];
 
 export interface Project {

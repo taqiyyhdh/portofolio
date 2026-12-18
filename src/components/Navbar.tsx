@@ -15,6 +15,11 @@ const NAV_LINKS = [
   { name: "Contact", href: "#contact" },
 ];
 
+// Section yang tidak punya link sendiri di navbar, beserta link yang ikut disorot saat section itu terlihat
+const SECTION_PARENT: Record<string, string> = {
+  "tech-stack": "about",
+};
+
 const RESUME_URL = "/resume.pdf";
 
 export default function Navbar() {
@@ -34,9 +39,16 @@ export default function Navbar() {
           visibleHeights.set(entry.target.id, entry.intersectionRect.height);
         }
 
+        // Section tanpa link sendiri dihitung sebagai bagian dari link induknya
+        const heightPerLink = new Map<string, number>();
+        for (const [id, height] of visibleHeights) {
+          const linkId = SECTION_PARENT[id] ?? id;
+          heightPerLink.set(linkId, (heightPerLink.get(linkId) ?? 0) + height);
+        }
+
         let activeId = "";
         let maxHeight = 0;
-        for (const [id, height] of visibleHeights) {
+        for (const [id, height] of heightPerLink) {
           if (height > maxHeight) {
             activeId = id;
             maxHeight = height;
@@ -49,8 +61,9 @@ export default function Navbar() {
       { threshold: Array.from({ length: 21 }, (_, i) => i / 20) }
     );
 
-    for (const link of NAV_LINKS) {
-      const section = document.getElementById(link.href.substring(1));
+    const sectionIds = [...NAV_LINKS.map((link) => link.href.substring(1)), ...Object.keys(SECTION_PARENT)];
+    for (const id of sectionIds) {
+      const section = document.getElementById(id);
       if (section) observer.observe(section);
     }
 
