@@ -23,8 +23,9 @@ import {
 
 export const personalInfo = {
   name: "Taqiyyah Adha",
-  role: "Frontend Developer",
-  bio: "Halo! Saya Taqi, seorang Frontend Developer yang terus belajar dan berkembang. Saat ini berfokus pada ekosistem React untuk membangun aplikasi web yang cepat dan interaktif.",
+  role: "Web Developer",
+  // Bio satu kalimat di Hero; teks di antara **…** ditebalkan
+  bio: "Saya membangun website yang **rapi, responsif, dan nyaman digunakan**, dengan **frontend** sebagai keahlian utama yang didukung pemahaman backend.",
   // Teks di antara **…** ditebalkan di section About
   aboutBio: "Perjalanan saya di dunia IT berawal dari bangku kuliah **S1 Sistem Informasi**, yang kemudian menumbuhkan minat saya pada web development. Sejak awal 2026, saya mendalaminya secara serius, dimulai dari belajar mandiri, lalu dilanjutkan dengan **pelatihan intensif fullstack developer**. Dari proses inilah lahir berbagai project, mulai dari studio desain gelas dengan preview 3D, sistem tiket event berbasis QR code, hingga aplikasi kasir. **Frontend** menjadi bidang yang paling saya minati, terutama dalam memperhatikan detail tampilan dan kenyamanan pengguna. Selain itu, saya juga terbiasa mengerjakan sisi backend agar aplikasi dapat berjalan secara utuh.",
   email: "taqiyyahadha@gmail.com",
