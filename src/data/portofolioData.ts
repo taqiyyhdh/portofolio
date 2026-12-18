@@ -158,7 +158,7 @@ export const projects: Project[] = [
       "Pesanan otomatis terkirim ke WhatsApp",
     ],
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Three.js", "Fabric.js", "Supabase"],
-    // TODO: isi demoLink setelah link demo siap
+    demoLink: "https://sanaci-project.vercel.app/",
     githubLink: "https://github.com/taqiyyhdh/sanaci-project",
   },
   {
@@ -173,7 +173,7 @@ export const projects: Project[] = [
       "E-ticket ber-QR, check-in, dan laporan PDF",
     ],
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "MySQL", "Zod", "Recharts", "qrcode.react"],
-    // TODO: isi demoLink setelah link demo siap
+    // Belum di-deploy (butuh database MySQL online), jadi tanpa demoLink
     githubLink: "https://github.com/taqiyyhdh/ticketing-app",
   },
   {
@@ -189,7 +189,7 @@ export const projects: Project[] = [
       "Dashboard omzet dan produk terlaris",
     ],
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase", "Recharts"],
-    // TODO: isi demoLink, aplikasi yang aktif ada di https://mini-pos-self-eta.vercel.app/
+    demoLink: "https://mini-pos-self-eta.vercel.app/",
     githubLink: "https://github.com/taqiyyhdh/mini-pos",
   },
   {
@@ -205,7 +205,7 @@ export const projects: Project[] = [
     ],
     tags: ["React", "Vite", "Tailwind CSS", "Firebase", "Gemini AI", "Leaflet"],
     team: true,
-    // TODO: isi demoLink setelah link demo siap
+    demoLink: "https://lapor-in-seven.vercel.app/",
     githubLink: "https://github.com/afikrij-18/lapor-in",
   },
   {
@@ -221,7 +221,7 @@ export const projects: Project[] = [
     ],
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Motion", "Leaflet"],
     team: true,
-    // TODO: isi demoLink setelah link demo siap
+    demoLink: "https://amicake.vercel.app/",
     githubLink: "https://github.com/afikrij-18/amicake",
   },
   {
