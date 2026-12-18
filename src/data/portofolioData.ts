@@ -127,55 +127,121 @@ export interface Project {
   title: string;
   /** Keterangan singkat di bawah judul (opsional). */
   subtitle?: string;
-  /** Deskripsi ±150–200 huruf (3–4 baris di laptop); sebutkan juga konteksnya, misalnya dikerjakan sendiri atau dalam tim. */
+  /** Deskripsi ±150–200 huruf (3–4 baris di laptop); untuk project kelompok sebutkan juga bagian yang kamu kerjakan. */
   description: string;
-  /** Tangkapan layar utama, sebaiknya 16:9 (layar laptop, tanpa tab dan address bar browser). */
-  image: string;
+  /** Tangkapan layar utama, sebaiknya 16:9 (layar laptop, tanpa tab dan address bar browser). Kosong = placeholder. */
+  image?: string;
   /** Tangkapan layar tambahan untuk galeri kecil di bawah gambar utama (opsional). */
   gallery?: string[];
-  /** Fitur utama, 3 poin singkat. */
+  /** 3 fitur singkat (maks. ±45 huruf agar muat satu baris di laptop). Project kelompok boleh berisi fitur seluruh aplikasi. */
   features: string[];
   tags: string[];
+  /** true = project kelompok; label fitur menjadi "// fitur aplikasi". Bagian yang kamu kerjakan disebut di deskripsi. */
+  team?: boolean;
   demoLink?: string;
   githubLink?: string;
+  /** Dipakai bila kode project terbagi di beberapa repo (misalnya frontend dan backend); menggantikan githubLink. */
+  sourceLinks?: { label: string; url: string }[];
 }
 
+// Urutan tampil di carousel: project sendiri dulu, lalu project kelompok
 export const projects: Project[] = [
   {
-    id: "1",
+    id: "sanaci-studio",
+    title: "Sanaci Studio",
+    subtitle: "Website Pemesanan Gelas Custom dengan Preview 3D",
+    description:
+      "Website untuk UMKM sablon gelas. Pelanggan dapat mendesain tumbler atau mug sendiri, melihat hasilnya dalam preview 3D, lalu memesan langsung lewat WhatsApp.",
+    features: [
+      "Studio desain foto & teks dengan 12 font",
+      "Preview 3D yang bisa diputar dan di-zoom",
+      "Pesanan otomatis terkirim ke WhatsApp",
+    ],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Three.js", "Fabric.js", "Supabase"],
+    // TODO: isi demoLink setelah link demo siap
+    githubLink: "https://github.com/taqiyyhdh/sanaci-project",
+  },
+  {
+    id: "pinkpass",
+    title: "PinkPass",
+    subtitle: "Sistem Penjualan Tiket Event & Check-in",
+    description:
+      "Aplikasi untuk panitia event: menjual tiket berbagai kategori, mengatur kuota dan kode promo, menerbitkan e-ticket ber-QR, hingga memeriksa peserta di pintu masuk.",
+    features: [
+      "Login dengan role Admin dan Petugas Gerbang",
+      "Kuota tiket dijaga transaksi database",
+      "E-ticket ber-QR, check-in, dan laporan PDF",
+    ],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Prisma", "MySQL", "Zod", "Recharts", "qrcode.react"],
+    // TODO: isi demoLink setelah link demo siap
+    githubLink: "https://github.com/taqiyyhdh/ticketing-app",
+  },
+  {
+    id: "mini-pos",
     title: "MiniPOS",
-    subtitle: "Dashboard Analitik & Stok",
-    description: "Dashboard Point of Sale (POS) berbasis web. Dilengkapi statistik transaksi, grafik produk terlaris, dan pemantauan stok menipis.",
+    subtitle: "Aplikasi Kasir Toko Berbasis Web",
+    description:
+      "Aplikasi kasir untuk toko kecil: mencatat produk, melayani penjualan, dan memantau omzet, dengan Firebase sebagai backend. Tersedia mode demo agar siapa pun bisa mencoba tanpa mendaftar.",
     image: "/projects/project-1.png",
-    // Contoh, ganti dengan fitur sebenarnya
-    features: ["Ringkasan transaksi dan pendapatan harian", "Grafik produk terlaris", "Peringatan otomatis untuk stok menipis"],
-    tags: ["Next.js", "Tailwind CSS", "TypeScript", "Firebase", "Data Visualization"],
-    demoLink: "https://minipos.vercel.app/",
+    features: [
+      "Mode demo tanpa perlu mendaftar",
+      "Kasir dengan keranjang dan hitung kembalian",
+      "Dashboard omzet dan produk terlaris",
+    ],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Firebase", "Recharts"],
+    // TODO: isi demoLink, aplikasi yang aktif ada di https://mini-pos-self-eta.vercel.app/
     githubLink: "https://github.com/taqiyyhdh/mini-pos",
   },
   {
-    id: "2",
-    title: "Kopiqi",
-    subtitle: "Coffee Shop Landing Page",
-    description: "Landing page modern dan responsif untuk kedai kopi 'Kopiqi'. Menampilkan visual bernuansa hangat dengan navigasi menu.",
-    image: "/projects/project-2.png",
-    // Contoh, ganti dengan fitur sebenarnya
-    features: ["Navigasi menu yang responsif di HP", "Daftar menu kopi dengan gambar", "Tampilan bernuansa hangat dan konsisten"],
-    tags: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
-    demoLink: "https://kopiqi.vercel.app/",
-    githubLink: "https://github.com/taqiyyhdh/kopiqi",
+    id: "lapor-in",
+    title: "Lapor.in",
+    subtitle: "Aplikasi Pelaporan Warga dengan Suara & AI",
+    description:
+      "Dibuat untuk hackathon bertema \"AI for Access and Digital Life\": warga cukup melapor lewat suara, lalu AI menyusun laporannya. Dikerjakan tim 5 orang; saya membangun seluruh sisi admin.",
+    features: [
+      "Lapor dengan suara, disusun otomatis oleh AI",
+      "Peta publik laporan yang sudah diverifikasi",
+      "Dashboard admin untuk verifikasi laporan",
+    ],
+    tags: ["React", "Vite", "Tailwind CSS", "Firebase", "Gemini AI", "Leaflet"],
+    team: true,
+    // TODO: isi demoLink setelah link demo siap
+    githubLink: "https://github.com/afikrij-18/lapor-in",
   },
   {
-    id: "3",
-    title: "Qyufee",
-    subtitle: "Sistem Kasir & Order Cafe",
-    description: "Sistem kasir interaktif untuk Kafe 'Qyufee'. Memudahkan input pesanan ke keranjang, pencatatan nomor meja, dan data pelanggan.",
-    image: "/projects/project-3.png",
-    // Contoh, ganti dengan fitur sebenarnya
-    features: ["Tambah dan ubah pesanan di keranjang", "Pencatatan nomor meja dan data pelanggan", "Total harga dihitung otomatis"],
-    tags: ["React.js", "Vite", "TypeScript", "REST API", "Responsive Design"],
-    demoLink: "https://qyufee.vercel.app/",
-    githubLink: "https://github.com/taqiyyhdh/qyufee",
+    id: "ami-cake",
+    title: "Ami Cake",
+    subtitle: "Website Toko Kue Bertema Bakery",
+    description:
+      "Website toko kue rumahan bergaya scrapbook; pembeli melihat katalog lalu memesan lewat WhatsApp. Dikerjakan berdua; saya membangun seluruh website publik yang dilihat pembeli.",
+    features: [
+      "Katalog produk dengan filter kategori",
+      "Panel admin untuk mengelola isi website",
+      "Pesan langsung via WhatsApp",
+    ],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Motion", "Leaflet"],
+    team: true,
+    // TODO: isi demoLink setelah link demo siap
+    githubLink: "https://github.com/afikrij-18/amicake",
+  },
+  {
+    id: "posify",
+    title: "POSify",
+    subtitle: "Sistem Kasir dengan Manajemen Toko & Laporan Keuangan",
+    description:
+      "Aplikasi kasir dengan role admin dan kasir, REST API Express dan MySQL, serta laporan keuangan harian. Dikerjakan tim 3 orang; saya membangun sebagian besar frontend dan keamanan backend.",
+    features: [
+      "Role admin dan kasir dengan login JWT",
+      "Kasir, invoice, dan riwayat transaksi",
+      "Laporan keuangan dan pencatatan pengeluaran",
+    ],
+    tags: ["React", "Tailwind CSS", "Express", "MySQL", "Sequelize", "JWT"],
+    team: true,
+    // Belum di-deploy, jadi tanpa demoLink
+    sourceLinks: [
+      { label: "Kode Frontend", url: "https://github.com/taqiyyhdh/POS-Frontend" },
+      { label: "Kode Backend", url: "https://github.com/taqiyyhdh/POS-Backend" },
+    ],
   },
 ];
 

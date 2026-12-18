@@ -34,7 +34,8 @@ export default function ProjectCarousel() {
   const tabsRef = useRef<HTMLDivElement>(null);
 
   const project = projects[index];
-  const shots = [project.image, ...(project.gallery ?? [])];
+  // Tanpa gambar utama, slide menampilkan placeholder dan galeri disembunyikan
+  const shots = project.image ? [project.image, ...(project.gallery ?? [])] : [];
   const fullTitle = project.subtitle ? `${project.title} - ${project.subtitle}` : project.title;
 
   const goTo = (next: number) => {
@@ -139,7 +140,7 @@ export default function ProjectCarousel() {
             role="group"
             aria-roledescription="slide"
             aria-label={`${index + 1} dari ${projects.length}`}
-            className="grid items-center lg:min-h-115 lg:grid-cols-[1.2fr_1fr] touch-pan-y"
+            className="grid items-center lg:min-h-140 lg:grid-cols-[1.2fr_1fr] touch-pan-y"
           >
             {/* Kolom gambar: bingkai browser 16:9 + galeri kecil */}
             <div className="flex flex-col gap-3.5 p-6 pb-0 lg:p-8 lg:pr-0">
@@ -155,14 +156,24 @@ export default function ProjectCarousel() {
                   )}
                 </div>
                 <div className="relative aspect-video">
-                  <Image
-                    src={shots[shot]}
-                    alt={`Tangkapan layar ${fullTitle}`}
-                    fill
-                    sizes="(min-width: 1024px) 600px, 100vw"
-                    draggable={false}
-                    className="object-cover object-top"
-                  />
+                  {shots.length > 0 ? (
+                    <Image
+                      src={shots[shot]}
+                      alt={`Tangkapan layar ${fullTitle}`}
+                      fill
+                      sizes="(min-width: 1024px) 600px, 100vw"
+                      draggable={false}
+                      className="object-cover object-top"
+                    />
+                  ) : (
+                    // Placeholder sementara sampai tangkapan layar project tersedia
+                    <div className="absolute inset-0 grid place-items-center bg-light-card/70 dark:bg-dark-card/60 text-center">
+                      <div>
+                        <p className="font-mono text-xs text-light-text/60 dark:text-accent-muted">{"// screenshot menyusul"}</p>
+                        <p className="mt-1.5 text-xl font-bold tracking-tight text-light-text/80 dark:text-accent-cream/80">{project.title}</p>
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
 
@@ -201,7 +212,7 @@ export default function ProjectCarousel() {
               <p className="text-sm leading-[1.6] text-light-text dark:text-accent-muted">{project.description}</p>
 
               <div>
-                <p className="mb-2 font-mono text-xs text-light-text/70 dark:text-accent-muted">{"// fitur utama"}</p>
+                <p className="mb-2 font-mono text-xs text-light-text/70 dark:text-accent-muted">{project.team ? "// fitur aplikasi" : "// fitur utama"}</p>
                 <ul className="grid gap-2">
                   {project.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-2.5 text-[15px] leading-snug text-light-text dark:text-accent-cream">
@@ -230,11 +241,20 @@ export default function ProjectCarousel() {
                     <span>Live Demo</span>
                   </a>
                 )}
-                {project.githubLink && (
-                  <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className={`${buttonSecondary} px-5`}>
-                    <Code2 className="w-4 h-4" />
-                    <span>Source Code</span>
-                  </a>
+                {/* Satu tombol "Source Code", atau beberapa tombol bila kode terbagi di beberapa repo */}
+                {(project.sourceLinks ?? (project.githubLink ? [{ label: "Source Code", url: project.githubLink }] : [])).map(
+                  (link) => (
+                    <a
+                      key={link.url}
+                      href={link.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${buttonSecondary} px-5`}
+                    >
+                      <Code2 className="w-4 h-4" />
+                      <span>{link.label}</span>
+                    </a>
+                  ),
                 )}
               </div>
             </div>
