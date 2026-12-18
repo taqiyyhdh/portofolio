@@ -1,147 +1,219 @@
 "use client";
 
-import { useState, FormEvent } from "react";
-import { MessageSquare, ArrowUpRight } from "lucide-react";
-import { contactInfo } from "@/data/portofolioData";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ArrowUpRight, MapPin } from "lucide-react";
+import { contactInfo, personalInfo, socialIcons } from "@/data/portofolioData";
 import { motion } from "framer-motion";
-import SectionHeading from "@/components/SectionHeading";
-import { fadeUp, popIn, staggerContainer } from "@/lib/animations";
+import TypedHeading from "@/components/TypedHeading";
+import { fadeUp } from "@/lib/animations";
+import { buttonPrimary, buttonSecondary } from "@/lib/buttonStyles";
 
-// Card Utama (sedikit membesar sambil naik)
-const cardVariants = fadeUp({ scale: 0.95, delay: 0.1 });
+// Kartu utama sedikit membesar sambil naik
+const cardVariants = fadeUp({ scale: 0.97, delay: 0.1 });
 
-// Social Icons: jeda 0.1 detik antar ikon, mulai setelah 0.2 detik
-const socialContainerVariants = staggerContainer(0.1, 0.2);
-const socialItemVariants = popIn({ y: 10 });
+const groupLabel = "mb-3 font-mono text-xs text-light-text/70 dark:text-accent-muted";
+const iconTile =
+  "grid size-10 shrink-0 place-items-center rounded-xl bg-light-bg dark:bg-dark-card transition-colors";
+const fieldClass =
+  "w-full rounded-xl border border-transparent bg-light-card dark:bg-dark-bg/60 px-4 py-3 text-sm text-light-text dark:text-accent-cream placeholder:text-light-text/50 dark:placeholder:text-accent-muted/70 focus:border-accent-amber focus:outline-none transition-colors";
+
+// Profil yang dikunjungi (bukan tempat mengirim pesan), tampil sebagai kapsul kecil
+const profiles = contactInfo.socials.filter((social) => social.name !== "Email");
+
+function BrandIcon({ path, className = "size-4.5" }: { path: string; className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={`${className} fill-current text-accent-amber-deep dark:text-accent-amber`}>
+      <path d={path} />
+    </svg>
+  );
+}
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: "",
-    message: "",
-  });
+  const [formData, setFormData] = useState({ name: "", message: "" });
+  const [isCopied, setIsCopied] = useState(false);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const phoneNumber = contactInfo.phone;
+  useEffect(() => () => {
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+  }, []);
 
-  const handleSubmit = (e: FormEvent) => {
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+    } catch {
+      return;
+    }
+    setIsCopied(true);
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setIsCopied(false), 1800);
+  };
+
+  // Dua tombol kirim memakai satu form; tombol yang ditekan menentukan jalurnya
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const submitter = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
+    const text = `Halo, saya *${formData.name}*.\n${formData.message}`;
 
-    const textMessage = `Halo, saya *${formData.name}*.\n${formData.message}`;
-    const encodedMessage = encodeURIComponent(textMessage);
-    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+    if (submitter?.value === "email") {
+      const subject = encodeURIComponent(`Halo dari ${formData.name}`);
+      const body = encodeURIComponent(`Halo, saya ${formData.name}.\n\n${formData.message}`);
+      window.location.href = `mailto:${personalInfo.email}?subject=${subject}&body=${body}`;
+      return;
+    }
 
-    window.open(whatsappUrl, "_blank");
+    window.open(`https://wa.me/${contactInfo.phone}?text=${encodeURIComponent(text)}`, "_blank");
   };
 
   return (
-    <section id="contact" className="py-20 px-6 max-w-4xl mx-auto text-center">
-      
-      <SectionHeading
-        title="Get in Touch!"
-        subtitle="Saya selalu terbuka untuk diskusi proyek baru, ide kreatif, atau peluang kolaborasi."
-        align="center"
-      />
+    <section id="contact" className="py-20 px-6 max-w-6xl mx-auto">
+      <TypedHeading file="contact.tsx" parts={[{ text: "Let's " }, { text: "Connect", accent: true }]} align="center" />
 
-      {/* Main CTA Card */}
+      <p className="-mt-6 mb-10 mx-auto max-w-xl text-center text-[15px] leading-relaxed text-light-text dark:text-accent-muted">
+        Mau diskusi soal kerja, kolaborasi project, atau sekadar berkenalan dan bertukar cerita seputar web? Jangan ragu
+        untuk menyapa.
+      </p>
+
+      {/* Kartu tanpa border: kiri kontak langsung + profil, kanan form */}
       <motion.div
         variants={cardVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, amount: 0.5 }}
-        className="p-6 sm:p-10 rounded-2xl border border-light-border dark:border-dark-border bg-light-card dark:bg-dark-card/40 backdrop-blur-sm flex flex-col items-center gap-4 hover:border-accent-amber/40 transition-colors duration-300 shadow-xl"
+        viewport={{ once: true, amount: 0.3 }}
+        className="grid grid-cols-1 overflow-hidden rounded-3xl bg-light-card dark:bg-dark-card/40 lg:grid-cols-[5fr_7fr]"
       >
-        
-        {/* Socials (Clickable) */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 w-full">
-          
-          {/* Social Icons dengan Staggered Animation */}
-          <motion.div
-            variants={socialContainerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            className="flex flex-wrap items-center justify-center gap-3"
-          >
-            {contactInfo.socials.map((social, idx) => (
-              <motion.a
-                key={idx}
-                variants={socialItemVariants}
-                whileHover={{ scale: 1.1, y: -2 }}
-                whileTap={{ scale: 0.95 }}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-2.5 rounded-xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg/60 text-light-text dark:text-accent-muted hover:text-accent-amber-deep dark:hover:text-accent-amber hover:border-accent-amber/50 transition-colors duration-200"
-                aria-label={social.name}
-              >
-                <svg className="w-6 h-6 fill-current" viewBox="0 0 24 24">
-                  <path d={social.svgPath} />
-                </svg>
-              </motion.a>
-            ))}
-          </motion.div>
+        <div className="flex flex-col gap-8 p-8 lg:p-10">
+          <div>
+            <p className={groupLabel}>{"// hubungi langsung"}</p>
+            <ul className="grid grid-cols-1 gap-1.5">
+              {/* Email: tautan dan tombol salin bersebelahan (tombol tidak boleh di dalam tautan) */}
+              <li className="group flex items-center gap-2 rounded-2xl pr-3 transition-colors hover:bg-light-bg/60 dark:hover:bg-dark-card">
+                <a href={`mailto:${personalInfo.email}`} className="flex min-w-0 flex-1 items-center gap-3.5 rounded-2xl p-3">
+                  <span className={iconTile}>
+                    <BrandIcon path={socialIcons.email} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-bold text-light-text dark:text-accent-cream">Email</span>
+                    <span className="block truncate text-[13px] text-light-text/70 dark:text-accent-muted">{personalInfo.email}</span>
+                  </span>
+                </a>
+                <button
+                  type="button"
+                  onClick={copyEmail}
+                  className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    isCopied
+                      ? "border-green-600 text-green-700 dark:border-green-400 dark:text-green-400"
+                      : "border-light-border dark:border-dark-border text-light-text dark:text-accent-cream hover:border-accent-amber"
+                  }`}
+                >
+                  <span aria-live="polite">{isCopied ? "Tersalin ✓" : "Salin"}</span>
+                </button>
+              </li>
+
+              <li>
+                <a
+                  href={`https://wa.me/${contactInfo.phone}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center gap-3.5 rounded-2xl p-3 transition-colors hover:bg-light-bg/60 dark:hover:bg-dark-card"
+                >
+                  <span className={iconTile}>
+                    <BrandIcon path={socialIcons.whatsapp} />
+                  </span>
+                  <span className="flex-1">
+                    <span className="block text-sm font-bold text-light-text dark:text-accent-cream">WhatsApp</span>
+                    <span className="block text-[13px] text-light-text/70 dark:text-accent-muted">Chat langsung</span>
+                  </span>
+                  <ArrowUpRight className="size-4 shrink-0 text-light-text/50 dark:text-accent-muted transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-amber-deep dark:group-hover:text-accent-amber" />
+                </a>
+              </li>
+
+              {/* Lokasi: bentuk sama dengan baris lain, tanpa panah karena bukan tautan */}
+              <li className="flex items-center gap-3.5 p-3">
+                <span className={iconTile}>
+                  <MapPin className="size-4.5 text-accent-amber-deep dark:text-accent-amber" />
+                </span>
+                <span>
+                  <span className="block text-sm font-bold text-light-text dark:text-accent-cream">Lokasi</span>
+                  <span className="block text-[13px] text-light-text/70 dark:text-accent-muted">{personalInfo.location}</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          {/* Didorong ke dasar kolom agar sejajar dengan tombol kirim di kolom kanan */}
+          <div className="mt-auto">
+            <p className={groupLabel}>{"// temukan saya di"}</p>
+            <div className="flex flex-wrap gap-2 pl-3">
+              {profiles.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-11 items-center gap-2 rounded-full bg-light-bg dark:bg-dark-card px-4 text-[13px] font-semibold text-light-text dark:text-accent-cream transition-colors hover:bg-light-bg/60 dark:hover:bg-dark-bg"
+                >
+                  <BrandIcon path={social.svgPath} className="size-4" />
+                  {social.name}
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Separator Line */}
-        <div className="w-full border-t border-light-border dark:border-dark-border/60 my-2" />
+        <div className="flex flex-col bg-light-bg/70 dark:bg-dark-card p-8 lg:p-10">
+          <p className={`${groupLabel} mb-4.5`}>{"// kirim pesan"}</p>
 
-        {/* Form WhatsApp Area */}
-        <form onSubmit={handleSubmit} className="w-full max-w-md space-y-4 text-left">
-          <div>
-            <label htmlFor="contact-name" className="block text-xs font-semibold text-light-text dark:text-accent-cream uppercase tracking-wider mb-1.5">
-              Nama
-            </label>
-            <input
-              id="contact-name"
-              name="name"
-              type="text"
-              autoComplete="name"
-              required
-              placeholder="Masukkan nama kamu"
-              value={formData.name}
-              onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg/60 text-light-text dark:text-accent-cream focus:outline-none focus:border-accent-amber transition-colors text-sm"
-            />
-          </div>
+          <form onSubmit={handleSubmit} className="flex flex-1 flex-col gap-3.5">
+            <div>
+              <label htmlFor="contact-name" className="mb-1.5 block text-[13px] font-semibold text-light-text dark:text-accent-cream">
+                Nama
+              </label>
+              <input
+                id="contact-name"
+                name="name"
+                type="text"
+                autoComplete="name"
+                required
+                placeholder="Nama kamu"
+                value={formData.name}
+                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                className={fieldClass}
+              />
+            </div>
 
-          <div>
-            <label htmlFor="contact-message" className="block text-xs font-semibold text-light-text dark:text-accent-cream uppercase tracking-wider mb-1.5">
-              Pesan
-            </label>
-            <textarea
-              id="contact-message"
-              name="message"
-              required
-              rows={3}
-              placeholder="Tuliskan pesan kamu di sini..."
-              value={formData.message}
-              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              className="w-full px-4 py-3 rounded-xl border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg/60 text-light-text dark:text-accent-cream focus:outline-none focus:border-accent-amber transition-colors text-sm resize-none"
-            />
-          </div>
+            {/* Kolom pesan memanjang mengisi sisa tinggi kartu */}
+            <div className="flex flex-1 flex-col">
+              <label htmlFor="contact-message" className="mb-1.5 block text-[13px] font-semibold text-light-text dark:text-accent-cream">
+                Pesan
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                required
+                rows={4}
+                placeholder="Halo Taqi! Saya ingin ngobrol soal…"
+                value={formData.message}
+                onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                className={`${fieldClass} min-h-30 flex-1 resize-none`}
+              />
+            </div>
 
-          {/* Tombol Submit */}
-          <motion.button
-            type="submit"
-            whileHover="hover"
-            whileTap={{ scale: 0.98 }}
-            initial="rest"
-            animate="rest"
-            className="group w-full inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-accent-amber text-dark-bg font-semibold text-sm hover:bg-accent-cream transition-colors duration-300 shadow-lg hover:shadow-glow hover:shadow-accent-amber/30 mt-2 cursor-pointer"
-          >
-            <MessageSquare className="w-4 h-4 fill-current" />
-            <span>Kirim via WhatsApp</span>
-            <motion.div
-              variants={{
-                rest: { x: 0, y: 0 },
-                hover: { x: 3, y: -3 },
-              }}
-              transition={{ type: "spring", stiffness: 400, damping: 10 }}
-            >
-              <ArrowUpRight className="w-4 h-4" />
-            </motion.div>
-          </motion.button>
-        </form>
-
+            <div className="mt-1 grid gap-2.5 sm:grid-cols-2">
+              <button type="submit" value="whatsapp" className={`${buttonPrimary} w-full cursor-pointer px-5`}>
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-current">
+                  <path d={socialIcons.whatsapp} />
+                </svg>
+                <span>Kirim via WhatsApp</span>
+              </button>
+              <button type="submit" value="email" className={`${buttonSecondary} w-full cursor-pointer px-5`}>
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-4 fill-current">
+                  <path d={socialIcons.email} />
+                </svg>
+                <span>Kirim via Email</span>
+              </button>
+            </div>
+          </form>
+        </div>
       </motion.div>
     </section>
   );
