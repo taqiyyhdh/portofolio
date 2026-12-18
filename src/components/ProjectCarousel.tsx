@@ -140,9 +140,9 @@ export default function ProjectCarousel() {
             role="group"
             aria-roledescription="slide"
             aria-label={`${index + 1} dari ${projects.length}`}
-            className="grid items-center lg:min-h-140 lg:grid-cols-[1.2fr_1fr] touch-pan-y"
+            className="grid grid-cols-1 items-center lg:min-h-140 lg:grid-cols-[1.2fr_1fr] touch-pan-y"
           >
-            {/* Kolom gambar: bingkai browser 16:9 + galeri kecil */}
+            {/* Kolom gambar: bingkai browser 2:1 (sama dengan screenshot layar laptop) + galeri kecil */}
             <div className="flex flex-col gap-3.5 p-6 pb-0 lg:p-8 lg:pr-0">
               <div className="overflow-hidden rounded-xl bg-light-bg dark:bg-dark-bg shadow-[0_10px_30px_-12px_rgb(0_0_0/0.35)]">
                 <div aria-hidden="true" className="flex h-8 items-center gap-1.5 px-3">
@@ -155,7 +155,7 @@ export default function ProjectCarousel() {
                     </span>
                   )}
                 </div>
-                <div className="relative aspect-video">
+                <div className="relative aspect-[2/1]">
                   {shots.length > 0 ? (
                     <Image
                       src={shots[shot]}
@@ -178,7 +178,7 @@ export default function ProjectCarousel() {
               </div>
 
               {shots.length > 1 && (
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                   {shots.map((src, i) => (
                     <button
                       key={src}
@@ -186,7 +186,7 @@ export default function ProjectCarousel() {
                       onClick={() => setShot(i)}
                       aria-label={`Tangkapan layar ${i + 1}`}
                       aria-current={i === shot}
-                      className={`relative w-19 aspect-video overflow-hidden rounded-lg border-2 transition ${
+                      className={`relative w-15 sm:w-19 aspect-[2/1] overflow-hidden rounded-lg border-2 transition ${
                         i === shot ? "border-accent-amber-deep dark:border-accent-amber" : "border-transparent opacity-50 hover:opacity-80"
                       }`}
                     >

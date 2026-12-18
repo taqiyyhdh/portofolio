@@ -129,7 +129,7 @@ export interface Project {
   subtitle?: string;
   /** Deskripsi ±150–200 huruf (3–4 baris di laptop); untuk project kelompok sebutkan juga bagian yang kamu kerjakan. */
   description: string;
-  /** Tangkapan layar utama, sebaiknya 16:9 (layar laptop, tanpa tab dan address bar browser). Kosong = placeholder. */
+  /** Tangkapan layar utama, rasio ±2:1 (layar laptop penuh, tanpa tab dan address bar browser). Kosong = placeholder. */
   image?: string;
   /** Tangkapan layar tambahan untuk galeri kecil di bawah gambar utama (opsional). */
   gallery?: string[];
@@ -152,6 +152,8 @@ export const projects: Project[] = [
     subtitle: "Website Pemesanan Gelas Custom dengan Preview 3D",
     description:
       "Website untuk UMKM sablon gelas. Pelanggan dapat mendesain tumbler atau mug sendiri, melihat hasilnya dalam preview 3D, lalu memesan langsung lewat WhatsApp.",
+    image: "/projects/sanaci-studio-beranda.png",
+    gallery: ["/projects/sanaci-studio-katalog.png", "/projects/sanaci-studio-studio.png", "/projects/sanaci-studio-form-pesan.png"],
     features: [
       "Studio desain foto & teks dengan 12 font",
       "Preview 3D yang bisa diputar dan di-zoom",
@@ -167,6 +169,8 @@ export const projects: Project[] = [
     subtitle: "Sistem Penjualan Tiket Event & Check-in",
     description:
       "Aplikasi untuk panitia event: menjual tiket berbagai kategori, mengatur kuota dan kode promo, menerbitkan e-ticket ber-QR, hingga memeriksa peserta di pintu masuk.",
+    image: "/projects/pinkpass-dashboard.png",
+    gallery: ["/projects/pinkpass-login.png", "/projects/pinkpass-e-ticket.png", "/projects/pinkpass-check-in.png"],
     features: [
       "Login dengan role Admin dan Petugas Gerbang",
       "Kuota tiket dijaga transaksi database",
@@ -182,7 +186,8 @@ export const projects: Project[] = [
     subtitle: "Aplikasi Kasir Toko Berbasis Web",
     description:
       "Aplikasi kasir untuk toko kecil: mencatat produk, melayani penjualan, dan memantau omzet, dengan Firebase sebagai backend. Tersedia mode demo agar siapa pun bisa mencoba tanpa mendaftar.",
-    image: "/projects/project-1.png",
+    image: "/projects/mini-pos-dashboard.png",
+    gallery: ["/projects/mini-pos-kasir.png", "/projects/mini-pos-login.png"],
     features: [
       "Mode demo tanpa perlu mendaftar",
       "Kasir dengan keranjang dan hitung kembalian",
@@ -198,6 +203,8 @@ export const projects: Project[] = [
     subtitle: "Aplikasi Pelaporan Warga dengan Suara & AI",
     description:
       "Dibuat untuk hackathon bertema \"AI for Access and Digital Life\": warga cukup melapor lewat suara, lalu AI menyusun laporannya. Dikerjakan tim 5 orang; saya membangun seluruh sisi admin.",
+    image: "/projects/lapor-in-beranda.png",
+    gallery: ["/projects/lapor-in-dashboard-admin.png", "/projects/lapor-in-peta.png"],
     features: [
       "Lapor dengan suara, disusun otomatis oleh AI",
       "Peta publik laporan yang sudah diverifikasi",
@@ -214,6 +221,8 @@ export const projects: Project[] = [
     subtitle: "Website Toko Kue Bertema Bakery",
     description:
       "Website toko kue rumahan bergaya scrapbook; pembeli melihat katalog lalu memesan lewat WhatsApp. Dikerjakan berdua; saya membangun seluruh website publik yang dilihat pembeli.",
+    image: "/projects/ami-cake-beranda.png",
+    gallery: ["/projects/ami-cake-produk-terlaris.png", "/projects/ami-cake-katalog.png"],
     features: [
       "Katalog produk dengan filter kategori",
       "Panel admin untuk mengelola isi website",
@@ -230,6 +239,8 @@ export const projects: Project[] = [
     subtitle: "Sistem Kasir dengan Manajemen Toko & Laporan Keuangan",
     description:
       "Aplikasi kasir dengan role admin dan kasir, REST API Express dan MySQL, serta laporan keuangan harian. Dikerjakan tim 3 orang; saya membangun sebagian besar frontend dan keamanan backend.",
+    image: "/projects/posify-beranda.png",
+    gallery: ["/projects/posify-login.png", "/projects/posify-kasir.png"],
     features: [
       "Role admin dan kasir dengan login JWT",
       "Kasir, invoice, dan riwayat transaksi",
