@@ -125,8 +125,14 @@ export interface Project {
   title: string;
   /** Keterangan singkat di bawah judul (opsional). */
   subtitle?: string;
+  /** Deskripsi ±150–200 huruf (3–4 baris di laptop); sebutkan juga konteksnya, misalnya dikerjakan sendiri atau dalam tim. */
   description: string;
+  /** Tangkapan layar utama, sebaiknya 16:9 (layar laptop, tanpa tab dan address bar browser). */
   image: string;
+  /** Tangkapan layar tambahan untuk galeri kecil di bawah gambar utama (opsional). */
+  gallery?: string[];
+  /** Fitur utama, 3 poin singkat. */
+  features: string[];
   tags: string[];
   demoLink?: string;
   githubLink?: string;
@@ -139,6 +145,8 @@ export const projects: Project[] = [
     subtitle: "Dashboard Analitik & Stok",
     description: "Dashboard Point of Sale (POS) berbasis web. Dilengkapi statistik transaksi, grafik produk terlaris, dan pemantauan stok menipis.",
     image: "/projects/project-1.png",
+    // Contoh, ganti dengan fitur sebenarnya
+    features: ["Ringkasan transaksi dan pendapatan harian", "Grafik produk terlaris", "Peringatan otomatis untuk stok menipis"],
     tags: ["Next.js", "Tailwind CSS", "TypeScript", "Firebase", "Data Visualization"],
     demoLink: "https://minipos.vercel.app/",
     githubLink: "https://github.com/taqiyyhdh/mini-pos",
@@ -149,6 +157,8 @@ export const projects: Project[] = [
     subtitle: "Coffee Shop Landing Page",
     description: "Landing page modern dan responsif untuk kedai kopi 'Kopiqi'. Menampilkan visual bernuansa hangat dengan navigasi menu.",
     image: "/projects/project-2.png",
+    // Contoh, ganti dengan fitur sebenarnya
+    features: ["Navigasi menu yang responsif di HP", "Daftar menu kopi dengan gambar", "Tampilan bernuansa hangat dan konsisten"],
     tags: ["HTML5", "CSS3", "JavaScript", "Responsive Design"],
     demoLink: "https://kopiqi.vercel.app/",
     githubLink: "https://github.com/taqiyyhdh/kopiqi",
@@ -159,6 +169,8 @@ export const projects: Project[] = [
     subtitle: "Sistem Kasir & Order Cafe",
     description: "Sistem kasir interaktif untuk Kafe 'Qyufee'. Memudahkan input pesanan ke keranjang, pencatatan nomor meja, dan data pelanggan.",
     image: "/projects/project-3.png",
+    // Contoh, ganti dengan fitur sebenarnya
+    features: ["Tambah dan ubah pesanan di keranjang", "Pencatatan nomor meja dan data pelanggan", "Total harga dihitung otomatis"],
     tags: ["React.js", "Vite", "TypeScript", "REST API", "Responsive Design"],
     demoLink: "https://qyufee.vercel.app/",
     githubLink: "https://github.com/taqiyyhdh/qyufee",
