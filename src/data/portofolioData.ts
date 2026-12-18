@@ -24,11 +24,22 @@ export const personalInfo = {
   name: "Taqiyyah Adha",
   role: "Frontend Developer",
   bio: "Halo! Saya Taqi, seorang Frontend Developer yang terus belajar dan berkembang. Saat ini berfokus pada ekosistem React untuk membangun aplikasi web yang cepat dan interaktif.",
-  aboutBio: "Seorang Frontend Developer yang bersemangat mengubah desain statis menjadi aplikasi web yang rapi, fungsional, dan responsif. Seiring berkembangnya pemahaman saya dalam teknologi web modern, fokus utama saya saat ini adalah menguasai React, Next.js, dan Tailwind CSS. Saya selalu berusaha menulis kode yang bersih serta membangun antarmuka pengguna yang nyaman dan memberikan pengalaman terbaik.",
+  // Teks di antara **…** ditebalkan di section About
+  aboutBio: "Perjalanan saya di dunia IT berawal dari bangku kuliah **S1 Sistem Informasi**, yang kemudian menumbuhkan minat saya pada web development. Sejak awal 2026, saya mendalaminya secara serius, dimulai dari belajar mandiri, lalu dilanjutkan dengan **pelatihan intensif fullstack developer**. Dari proses inilah lahir berbagai project, mulai dari studio desain gelas dengan preview 3D, sistem tiket event berbasis QR code, hingga aplikasi kasir. **Frontend** menjadi bidang yang paling saya minati, terutama dalam memperhatikan detail tampilan dan kenyamanan pengguna. Selain itu, saya juga terbiasa mengerjakan sisi backend agar aplikasi dapat berjalan secara utuh.",
   email: "taqiyyahadha@gmail.com",
   github: "https://github.com/taqiyyhdh",
   location: "Padang, Indonesia",
 };
+
+// Kutipan penutup di bawah bio (section About)
+export const aboutQuote = "Code is the foundation, but intuitive user experience is the true destination.";
+
+// Fakta singkat di bawah foto (section About). icon: "focus" | "education" | "principle"
+export const aboutFacts = [
+  { icon: "focus", label: "Bidang utama", value: "Frontend Development" },
+  { icon: "education", label: "Pendidikan", value: "S1 Sistem Informasi" },
+  { icon: "principle", label: "Prinsip kerja", value: "Clean code & UI" },
+] as const;
 
 export interface TechItem {
   name: string;
